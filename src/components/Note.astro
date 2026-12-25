@@ -1,0 +1,20 @@
+---
+// A remark by hand in the margin, with an arrow to what it is about. Only where the margin has room.
+type Props = { side: 'left' | 'right'; top: string }
+const { side, top } = Astro.props
+const left = side === 'left'
+---
+
+<aside
+  class:list={[
+    'absolute hidden w-36 flex-col items-center gap-0.5 text-center font-hand text-2xl leading-[1.1] text-slate min-[1360px]:flex',
+    left ? 'right-[calc(100%+1.25rem)]' : 'left-[calc(100%+1.25rem)]',
+  ]}
+  style={{ top }}
+>
+  <span class:list={['whitespace-nowrap', left ? '-rotate-4' : 'rotate-4']}><slot /></span>
+  <svg viewBox="0 0 72 52" fill="none" aria-hidden="true" class:list={['h-[52px] w-[72px]', left ? 'self-end' : '-scale-x-100 self-start']}>
+    <path d="M14 4c-3 22 14 35 48 34M52 28l11 10-13 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"
+    ></path>
+  </svg>
+</aside>

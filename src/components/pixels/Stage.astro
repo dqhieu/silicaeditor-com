@@ -1,0 +1,44 @@
+---
+// What a window of the app stands on: a dithered field that thins out toward the top.
+type Props = { tone?: 'sea' | 'dusk' | 'night' | 'both'; class?: string }
+const { tone = 'sea', class: className } = Astro.props
+---
+
+<div class:list={['relative isolate overflow-hidden', className]}>
+  <canvas data-stage={tone} class="pixels absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
+  <slot />
+</div>
+
+<script>
+  import { animate, noise, paint, pixel, smooth, threshold } from '../../lib/dither'
+
+  // From back to front: the color between the waves, that of the waves, and that of their tops.
+  const tones: Record<string, Record<'light' | 'dark', [string, string]>> = {
+    sea: { light: ['#b5d3f5', '#5aa2f2'], dark: ['#16325f', '#2a62b4'] },
+    dusk: { light: ['#f8d3bd', '#ea8f66'], dark: ['#4a2a20', '#a8593a'] },
+    night: { light: ['#24477c', '#54a2ff'], dark: ['#1b3a6c', '#54a2ff'] },
+    both: { light: ['#8db8f0', '#ea8f66'], dark: ['#1f4f94', '#b5623f'] },
+  }
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-stage]')) {
+    const name = canvas.dataset.stage!
+    animate(
+      canvas,
+      () =>
+        paint(canvas, 3, ({ cells, columns, rows, dark }) => {
+          const [back, front] = tones[name]![dark ? 'dark' : 'light'].map(pixel) as [number, number]
+          const base = name === 'night' ? pixel('#0b1730') : 0
+          for (let y = 0; y < rows; y++) {
+            const down = y / rows
+            for (let x = 0; x < columns; x++) {
+              const swell = noise(x / 34 + 9, down * 9 + noise(x / 60, 4) * 1.5)
+              const side = name === 'both' ? smooth(0.25, 0.75, x / columns + (swell - 0.5) * 0.3) : smooth(0.45, 0.85, swell)
+              const amount = smooth(0, 0.95, down) * 0.72 + (swell - 0.5) * 0.5 * smooth(0, 0.3, down)
+              cells[y * columns + x] = amount < threshold(x, y) ? base : side > threshold(x + 3, y + 5) ? front : back
+            }
+          }
+        }),
+      false,
+    )
+  }
+</script>

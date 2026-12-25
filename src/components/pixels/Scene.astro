@@ -1,0 +1,220 @@
+---
+// The top of a page: the crystal flower in the sand by the sea, and glass bubbles that bend
+// what is behind them. The largest follows the pointer, and pops when it is clicked.
+---
+
+<canvas data-scene class="pixels block h-[180px] w-full touch-manipulation select-none sm:h-[240px]" aria-hidden="true"></canvas>
+
+<script>
+  import flower from '../../assets/art/flower-pixels.png'
+  import { animate, noise, paint, pixel, random, smooth, threshold, type Grid } from '../../lib/dither'
+
+  const CELL = 3
+  const modes = {
+    light: {
+      sky: '#a3cdf8', haze: '#5aa2f2', cloud: '#e6f2ff', disc: '#ffd76a', crater: '#ffd76a',
+      sea: '#2f7be0', wave: '#8db8f0', foam: '#e6f2ff', glint: '#ffe9a8',
+      sand: ['#f7dfb4', '#f0cd97', '#e0b277'], ridge: '#fff1d3', edge: '#c08d55',
+      ink: '#0b1730', rim: '#ffffff', shade: '#3f86de',
+    },
+    dark: {
+      sky: '#0a0a0a', haze: '#1f4f94', cloud: '#132748', disc: '#f7ecc6', crater: '#dccb96',
+      sea: '#132f5e', wave: '#1f4f94', foam: '#54a2ff', glint: '#f7ecc6',
+      sand: ['#6d5f73', '#584c66', '#443b57'], ridge: '#9a8794', edge: '#2e2842',
+      ink: '#050a16', rim: '#dcebff', shade: '#24477c',
+    },
+  }
+  type Palette = { [K in keyof (typeof modes)['light']]: K extends 'sand' ? number[] : number }
+  const compile = (mode: (typeof modes)['light']) =>
+    Object.fromEntries(Object.entries(mode).map(([k, v]) => [k, Array.isArray(v) ? v.map(pixel) : pixel(v)])) as Palette
+  const palettes = { light: compile(modes.light), dark: compile(modes.dark) }
+
+  type Sprite = { cells: Uint32Array; width: number; height: number }
+  type Bubble = { x: number; y: number; r: number }
+
+  /** What stays put: sky, sun or moon, dunes and the flower. */
+  function backdrop({ cells, columns, rows, dark }: Grid, sprite: Sprite | null) {
+    const p = palettes[dark ? 'dark' : 'light']
+    const horizon = Math.round(rows * 0.6)
+    const shore = Math.round(rows * 0.74)
+    const set = (x: number, y: number, color: number) => {
+      if (x >= 0 && x < columns && y >= 0 && y < rows) cells[y * columns + x] = color
+    }
+    for (let y = 0; y < horizon; y++)
+      for (let x = 0; x < columns; x++) {
+        const cloud = smooth(0.56, 0.86, noise(x / 26 + 3, y / 7)) * smooth(0, 0.35, y / horizon) * 0.95
+        const haze = 0.68 - 0.6 * smooth(0, 1, y / horizon)
+        set(x, y, cloud > threshold(x + 3, y + 5) ? p.cloud : haze > threshold(x, y) ? p.haze : p.sky)
+      }
+    if (dark)
+      for (let i = 0; i < columns / 7; i++) set(Math.floor(random(i, 21) * columns), Math.floor(random(i, 22) * horizon * 0.8), p.rim)
+    const disc = { x: Math.round(columns * 0.16), y: Math.round(rows * 0.24) }
+    for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) if (x * x + y * y < 40) set(disc.x + x, disc.y + y, p.disc)
+    for (const [x, y, w, h] of [[-3, -3, 2, 2], [1, 1, 3, 2], [-2, 3, 1, 1], [2, -4, 1, 1]] as const)
+      for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) set(disc.x + x + i, disc.y + y + j, p.crater)
+
+    const dune = (x: number, seed: number, height: number) => shore - height * (noise(x / 46 + seed, seed) + 0.25 * noise(x / 13, seed + 4)) + 3
+    const layer = (seed: number, height: number, drop: number) => {
+      for (let x = 0; x < columns; x++) {
+        const top = Math.round(dune(x, seed, height) + drop)
+        const slope = dune(x + 2, seed, height) - dune(x - 2, seed, height)
+        for (let y = top; y < rows; y++) {
+          const depth = (y - top) / (rows - top + 1)
+          // The side that faces the sun is lit, and the wind has drawn lines on both.
+          const ripple = Math.sin(y * 1.5 + noise(x / 9, y / 5 + seed) * 7 + x * 0.06) > 0.72 ? 0.35 : 0
+          const shade = depth * 0.75 + smooth(-0.4, 1.4, -slope) * 0.55 + ripple - 0.1
+          set(x, y, y === top ? p.ridge : shade > 0.5 + threshold(x, y) * 0.8 ? p.sand[2]! : shade > threshold(x, y) * 0.9 ? p.sand[1]! : p.sand[0]!)
+        }
+      }
+    }
+    layer(2.4, rows * 0.17, 0)
+    if (sprite) {
+      const left = Math.round(columns * (columns > 200 ? 0.7 : 0.66)) - (sprite.width >> 1)
+      const top = Math.round(rows * 0.94) - sprite.height
+      for (let y = 0; y < sprite.height; y++)
+        for (let x = 0; x < sprite.width; x++) {
+          const color = sprite.cells[y * sprite.width + x]!
+          if (color >>> 24) set(left + x, top + y, color)
+        }
+    }
+    layer(7.7, rows * 0.1, rows * 0.17)
+  }
+
+  function sea({ cells, columns, rows, dark }: Grid, still: Uint32Array, time: number) {
+    const p = palettes[dark ? 'dark' : 'light']
+    const horizon = Math.round(rows * 0.6)
+    for (let y = horizon; y < rows; y++) {
+      const depth = (y - horizon) / (rows * 0.2)
+      if (depth > 1.2) break
+      for (let x = 0; x < columns; x++) {
+        const at = y * columns + x
+        // Only where the sand and the flower leave it in sight.
+        if (still[at]! >>> 24) continue
+        const swell = noise(x / (9 + depth * 14) + 40, depth ** 0.7 * 9 - time * 0.35)
+        const sun = Math.exp(-(((x - columns * 0.16) / (5 + depth * 12)) ** 2)) * smooth(0.4, 0.65, swell)
+        const t = threshold(x, y)
+        cells[at] = sun > t ? p.glint : swell > 0.62 + t * 0.35 ? p.foam : swell > 0.25 + t * 0.55 ? p.wave : p.sea
+      }
+    }
+  }
+
+  /** A ball of glass: the scene behind it upside down and small, as a real one shows it. */
+  function glass({ cells, columns, rows, dark }: Grid, { x: cx, y: cy, r }: Bubble) {
+    const p = palettes[dark ? 'dark' : 'light']
+    const behind = cells.slice()
+    const reach = Math.ceil(r)
+    for (let j = -reach; j <= reach; j++)
+      for (let i = -reach; i <= reach; i++) {
+        const d = Math.hypot(i, j) / r
+        const x = Math.round(cx + i)
+        const y = Math.round(cy + j)
+        if (d > 1 || x < 0 || y < 0 || x >= columns || y >= rows) continue
+        const bend = 1.5 + d * d * 1.6
+        const sx = Math.min(columns - 1, Math.max(0, Math.round(cx - i * bend)))
+        const sy = Math.min(rows - 1, Math.max(0, Math.round(cy - j * bend)))
+        let color = behind[sy * columns + sx]!
+        const t = threshold(x, y)
+        // Light comes in at the top left, gathers at the bottom right, and the rim is dark between.
+        const light = (-i - j) / (r * 1.42)
+        if (d > 1 - 1.25 / r) color = light > 0.45 ? p.rim : p.ink
+        else if (light > 0.3 && d > 0.62 && (d - 0.5) * 1.5 * light > t) color = p.rim
+        else if (light < -0.35 && d > 0.55 && (d - 0.4) * -light > t) color = p.rim
+        else if (d > 0.72 && (d - 0.6) * 1.3 > t) color = p.shade
+        cells[y * columns + x] = color
+      }
+    const s = Math.max(1, Math.round(r / 7))
+    for (let j = 0; j < s * 2; j++)
+      for (let i = 0; i < s; i++) {
+        const at = Math.round(cy - r * 0.55 + j - i) * columns + Math.round(cx - r * 0.5 + i)
+        if (at >= 0 && at < cells.length) cells[at] = p.rim
+      }
+  }
+
+  async function load(src: string): Promise<Sprite> {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+    const { width, height } = image
+    const canvas = Object.assign(document.createElement('canvas'), { width, height })
+    const context = canvas.getContext('2d')!
+    context.drawImage(image, 0, 0)
+    return { cells: new Uint32Array(context.getImageData(0, 0, width, height).data.buffer), width, height }
+  }
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>('[data-scene]')) {
+    let sprite: Sprite | null = null
+    let still: { key: string; cells: Uint32Array } | null = null
+    let popped = -Infinity
+    let last = 0
+    const pointer = { x: 0, y: 0, near: false }
+    const big: Bubble = { x: -1, y: 0, r: 0 }
+
+    const render = (time: number) =>
+      paint(canvas, CELL, (grid) => {
+        const { cells, columns, rows, dark } = grid
+        const key = [columns, rows, dark, !!sprite].join()
+        if (still?.key !== key) {
+          still = { key, cells: new Uint32Array(cells.length) }
+          backdrop({ ...grid, cells: still.cells }, sprite)
+        }
+        cells.set(still.cells)
+        sea(grid, still.cells, time)
+
+        // Small ones rise and wander off.
+        for (const [index, r] of [4.4, 3.2, 5.4].entries()) {
+          const life = (time * 0.035 + index * 0.37 + 0.2) % 1
+          glass(grid, {
+            x: columns * (0.3 + index * 0.24) + Math.sin(time * 0.5 + index * 2) * 6,
+            y: rows * (0.86 - life * 1.1),
+            r,
+          })
+        }
+
+        const full = rows * 0.2
+        const home = columns > 200 ? 0.42 : 0.26
+        if (big.x < 0) Object.assign(big, { x: columns * home, y: rows * 0.4 })
+        const drift = { x: columns * (home + 0.1 * Math.sin(time * 0.17)), y: rows * (0.4 + 0.07 * Math.sin(time * 0.9)) }
+        const to = pointer.near ? pointer : drift
+        const pull = time ? 1 - Math.exp(-Math.min(0.1, time - last) * (pointer.near ? 4 : 1.2)) : 1
+        last = time
+        big.x += (to.x - big.x) * pull
+        big.y += (to.y - big.y) * pull
+        const since = performance.now() / 1000 - popped
+        if (since < 0.45) {
+          for (let i = 0; i < 26; i++) {
+            const angle = (i / 26) * Math.PI * 2 + random(i, 3)
+            const far = full * (0.9 + since * 2.4 * (0.5 + random(i, 5)))
+            const x = Math.round(big.x + Math.cos(angle) * far)
+            const y = Math.round(big.y + Math.sin(angle) * far + since * since * 40)
+            if (x >= 0 && y >= 0 && x < columns && y < rows) cells[y * columns + x] = palettes[dark ? 'dark' : 'light'].rim
+          }
+        } else {
+          big.r = full * smooth(0.45, 1.5, since)
+          if (big.r > 1.5) glass(grid, big)
+        }
+      })
+
+    addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return
+        const box = canvas.getBoundingClientRect()
+        pointer.x = (event.clientX - box.left) / CELL
+        pointer.y = (event.clientY - box.top) / CELL
+        pointer.near = event.clientX > box.left && event.clientX < box.right && event.clientY > box.top && event.clientY < box.bottom
+      },
+      { passive: true },
+    )
+    canvas.addEventListener('click', (event) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const box = canvas.getBoundingClientRect()
+      const away = Math.hypot((event.clientX - box.left) / CELL - big.x, (event.clientY - box.top) / CELL - big.y)
+      if (big.r > 1.5 && away < big.r + 3) popped = performance.now() / 1000
+    })
+    animate(canvas, render)
+    load(flower.src).then((loaded) => {
+      sprite = loaded
+      render(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : performance.now() / 1000)
+    })
+  }
+</script>

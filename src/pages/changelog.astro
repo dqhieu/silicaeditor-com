@@ -1,16 +1,13 @@
 ---
 import ReleaseEntry from '../components/changelog/ReleaseEntry.astro'
 import { ReleaseNav } from '../components/changelog/ReleaseNav'
-import Footer from '../components/Footer.astro'
-import Header from '../components/Header.astro'
-import Nav from '../components/Nav.astro'
+import Frame from '../components/Frame.astro'
+import Masthead from '../components/Masthead.astro'
 import { LinkButton } from '../components/ui/LinkButton'
 import { releases, unreleased } from '../content/changelog'
 import { site } from '../content/site'
 import Base from '../layouts/Base.astro'
-import { crystalFlower } from '../lib/shots'
 
-const flower = await crystalFlower()
 const latest = releases[0]!
 const versions = releases.map(({ version, date }) => ({
   version,
@@ -22,45 +19,35 @@ const versions = releases.map(({ version, date }) => ({
   title="Changelog · Silica"
   description="What changed in Silica, version by version."
 >
-  <div class="mx-auto max-w-[1632px] p-2 md:p-4">
-    <Nav page="changelog" />
+  <Frame>
     <main>
-      <section class="panel panel-details pb-20 md:pb-24 lg:min-h-[640px]">
-        <Header />
-        <div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 pt-14 text-center md:pt-20 lg:pt-32">
-          <h1 class="h-hero text-balance">Every release, <br class="max-sm:hidden" />held up to the light.</h1>
-          <p class="lead mt-6 max-w-[560px] text-balance">
-            What changed in Silica, version by version. It updates itself once a day, so you're likely on the newest one already.
-          </p>
-          <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-            <LinkButton href={site.download} look="ink" client:load>Download {latest.version}</LinkButton>
-            <LinkButton href={site.feed} look="white" icon="feed" iconPosition="start" client:load>Update feed</LinkButton>
-          </div>
+      <Masthead page="changelog" />
+      <div class="px-4 pt-7 pb-8 sm:px-6 sm:pt-9">
+        <h1 class="rise text-[clamp(2rem,1.2rem+3.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance [--delay:120ms]">
+          Every release, held up to the light.
+        </h1>
+        <p class="rise lead mt-4 max-w-[560px] text-base! [--delay:200ms]">
+          What changed in Silica, version by version. It updates itself once a day, so you're likely on the newest one already.
+        </p>
+        <div class="rise mt-6 flex flex-wrap gap-3 [--delay:280ms]">
+          <LinkButton href={site.download} look="ink" size="md" client:load>Download {latest.version}</LinkButton>
+          <LinkButton href={site.feed} look="mist" size="md" icon="feed" iconPosition="start" client:load>Update feed</LinkButton>
         </div>
-        <img
-          src={flower.src}
-          srcset={flower.srcSet}
-          sizes="300px"
-          width={flower.width}
-          height={flower.height}
-          alt=""
-          class="pointer-events-none mx-auto mt-10 w-[190px] lg:absolute lg:right-2 lg:bottom-10 lg:mt-0 lg:w-[min(21vw,320px)]"
-        />
-      </section>
-      <div class="mx-auto grid max-w-[1312px] grid-cols-[minmax(0,1fr)] gap-x-24 gap-y-6 px-3 pt-14 md:px-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:px-16 lg:pt-28">
-        <div><ReleaseNav versions={versions} client:load /></div>
-        <div>
+      </div>
+      <div class="grid grid-cols-[minmax(0,1fr)] border-t border-dashed border-line lg:grid-cols-[248px_minmax(0,1fr)]">
+        <div class="border-line px-4 pt-6 sm:px-6 lg:border-r lg:border-dashed"><ReleaseNav versions={versions} client:load /></div>
+        <div class="px-4 pt-6 pb-10 sm:px-6">
           {
             unreleased && (
               <a
                 href={`${site.repo}/compare/v${latest.version}...main`}
-                class="flex items-center gap-3 rounded-2xl border border-dashed border-[#cdd5e0] dark:border-[#3a4869] px-5 py-4 text-sm text-slate transition-colors hover:bg-mist"
+                class="cell cell-hover flex items-center gap-3 px-4 py-3.5 text-[13px] text-slate"
               >
-                <span class="size-2 shrink-0 rounded-full bg-[#e6a13c]" />
+                <span class="size-2 shrink-0 rounded-full bg-[#d9734c]" />
                 <span class="flex-1">
                   <strong class="font-medium text-ink">On main, not released yet</strong> · {unreleased.text}
                 </span>
-                <span class="font-mono text-xs text-faint max-sm:hidden">{unreleased.commit}</span>
+                <span class="font-mono text-xs text-slate max-sm:hidden">{unreleased.commit}</span>
               </a>
             )
           }
@@ -68,6 +55,5 @@ const versions = releases.map(({ version, date }) => ({
         </div>
       </div>
     </main>
-    <div class="mt-20"><Footer /></div>
-  </div>
+  </Frame>
 </Base>

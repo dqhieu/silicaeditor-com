@@ -1,13 +1,9 @@
 ---
 import { Image } from 'astro:assets'
 import icon from '../assets/app-icon.png'
-
-type Props = { size?: 'sm' | 'lg' }
-const { size = 'sm' } = Astro.props
-const big = size === 'lg'
 ---
 
-<span class:list={['inline-flex items-center font-medium tracking-tight', big ? 'gap-4 text-4xl md:text-[44px]' : 'gap-2.5 text-lg']}>
-  <Image src={icon} alt="" width={big ? 56 : 36} densities={[1, 2]} class:list={[big ? 'size-14 rounded-[13px]' : 'size-9 rounded-[9px]']} />
+<span class="inline-flex items-center gap-2.5 font-serif text-2xl tracking-tight">
+  <Image src={icon} alt="" width={36} densities={[1, 2]} class="size-9 rounded-[10px]" />
   Silica
 </span>

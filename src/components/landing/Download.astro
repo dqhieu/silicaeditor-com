@@ -1,6 +1,7 @@
 ---
 import { site } from '../../content/site'
 import { crystalFlower, flowerOverWords } from '../../lib/shots'
+import Note from '../Note.astro'
 import { CopyCommand } from '../ui/CopyCommand'
 import { LinkButton } from '../ui/LinkButton'
 
@@ -11,7 +12,8 @@ const overWords = [
 ]
 ---
 
-<section id="download" class="flex flex-col items-center px-4 text-center">
+<section id="download" class="relative flex flex-col items-center border-t border-dashed border-line px-4 pt-20 pb-16 text-center md:pt-24">
+  <Note side="right" top="6rem">Free to use,<br />make it yours</Note>
   <div class="relative flex flex-col items-center">
     <img
       src={flower.src}
@@ -21,32 +23,32 @@ const overWords = [
       height={flower.height}
       alt=""
       loading="lazy"
-      class="pointer-events-none w-[175px] md:hidden"
+      class="pointer-events-none mb-2 w-[175px] md:hidden"
     />
     {/* Over the words, it holds what its petals make of the letters behind them. So it covers the
         heading at one place and one size, both in proportion to the letters. */}
-    {
-      overWords.map((image) => (
-        <img
-          src={image.src}
-          srcset={image.srcSet}
-          sizes="min(22vw, 345px)"
-          width={image.width}
-          height={image.height}
-          alt=""
-          loading="lazy"
-          class:list={[
-            'pointer-events-none absolute top-1/2 left-1/2 hidden w-[min(22vw,345px)] max-w-none -translate-x-1/2 -translate-y-[54%]',
-            image.show,
-          ]}
-        />
-      ))
-    }
-    <h2 class="text-[88px] leading-[0.92] font-medium tracking-[-0.055em] md:text-[min(13.7vw,215px)] md:leading-[1.15] md:whitespace-nowrap">
+    <h2 class="font-serif text-[92px] leading-[0.92] tracking-[-0.03em] italic md:text-[min(20vw,190px)] md:leading-[1.15] md:whitespace-nowrap">
       Clear as <br class="md:hidden" />glass
+      {
+        overWords.map((image) => (
+          <img
+            src={image.src}
+            srcset={image.srcSet}
+            sizes="min(26vw, 247px)"
+            width={image.width}
+            height={image.height}
+            alt=""
+            loading="lazy"
+            class:list={[
+              'pointer-events-none absolute top-1/2 left-1/2 hidden w-[1.3em] max-w-none -translate-x-[42%] -translate-y-[52%]',
+              image.show,
+            ]}
+          />
+        ))
+      }
     </h2>
   </div>
-  <p class="lead mt-8 max-w-[480px] text-balance md:mt-16">
+  <p class="lead mt-8 max-w-[480px] text-balance">
     Every line is on GitHub under the MIT License, to read, change or build yourself. Or just download it: free, and it keeps itself up to date.
   </p>
   <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
@@ -54,5 +56,5 @@ const overWords = [
     <LinkButton href={site.repo} look="mist" client:visible>View source</LinkButton>
   </div>
   <div class="mt-7 max-w-full"><CopyCommand command={site.brew} client:visible /></div>
-  <p class="mt-6 text-xs text-slate">macOS 15 or later · Liquid Glass on macOS 26 · {site.size}</p>
+  <p class="mt-6 font-mono text-[11px] text-slate">macOS 15 or later · Liquid Glass on macOS 26 · {site.size}</p>
 </section>

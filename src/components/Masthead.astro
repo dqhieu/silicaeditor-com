@@ -1,0 +1,32 @@
+---
+// The pixel scene at the top of a page, with the app's name and the links under it.
+import { site } from '../content/site'
+import Logo from './Logo.astro'
+import Scene from './pixels/Scene.astro'
+
+type Props = { page: 'landing' | 'changelog' }
+const { page } = Astro.props
+const links = [
+  ['Overview', '/', 'landing'],
+  ['Changelog', '/changelog/', 'changelog'],
+  ['GitHub', site.repo, ''],
+] as const
+---
+
+<header>
+  <Scene />
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-line px-4 pt-3 sm:px-6">
+    <a href="/" aria-label="Silica, home" class="rounded-lg">
+      <Logo />
+    </a>
+    <nav aria-label="Main" class="ml-auto flex gap-4 text-[13px] text-slate sm:gap-5 sm:text-sm">
+      {
+        links.map(([label, href, id]) => (
+          <a href={href} aria-current={id === page ? 'page' : undefined} class="py-1 transition-colors hover:text-ink aria-[current]:text-ink">
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

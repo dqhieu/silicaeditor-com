@@ -2,12 +2,9 @@
 export function Keys({ keys }: { keys: string[] }) {
   return (
     <span className="inline-flex gap-1.5">
-      {keys.map((key) => (
-        <kbd
-          key={key}
-          className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-line bg-card px-1.5 font-sans text-[13px] font-normal text-ink"
-        >
-          {key}
+      {keys.map((name) => (
+        <kbd key={name} className="key h-6 min-w-6 px-1.5 font-sans text-xs font-normal">
+          {name}
         </kbd>
       ))}
     </span>

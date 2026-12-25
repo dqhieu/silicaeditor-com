@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react'
 
-import { GlassLayer } from '@/components/liquid-glass'
 import { Icon } from './icons'
 
 const root = () => document.documentElement
@@ -27,21 +26,13 @@ export function ThemeToggle() {
     }
   }
   return (
-    <button
-      type="button"
-      aria-label="Dark mode"
-      aria-pressed={dark}
-      onClick={toggle}
-      data-glass-host=""
-      className="relative isolate inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-glass-white text-ink outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2"
-    >
-      <GlassLayer surface="frosted" look={{ color: 'var(--color-glass-white)', adaptive: false }} />
+    <button type="button" aria-label="Dark mode" aria-pressed={dark} onClick={toggle} className="key key-press pointer-events-auto size-[29px]">
       {/* Both are there, so the right one shows before this has loaded. */}
       <span className="dark:hidden">
-        <Icon name="moon" />
+        <Icon name="sun" size={14} />
       </span>
       <span className="hidden dark:block">
-        <Icon name="sun" />
+        <Icon name="moon" size={14} />
       </span>
     </button>
   )

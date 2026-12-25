@@ -1,6 +1,7 @@
 ---
 import { shots } from '../../lib/shots'
-import Pill from '../ui/Pill.astro'
+import Note from '../Note.astro'
+import Section from '../Section.astro'
 import { KeyboardDemo, type KeyboardView } from './KeyboardDemo'
 
 // The ids are those of src/content/shortcuts.ts, where the keys come from.
@@ -39,12 +40,12 @@ const views: KeyboardView[] = [
 const settings = await shots('settings-keybinds-silica')
 ---
 
-<section id="shortcuts">
-  <KeyboardDemo views={views} settings={settings} client:visible>
-    <Pill badge="⌘">Keyboard first</Pill>
-    <h2 class="h-section mt-5 text-balance lg:text-[48px]!">Fast, without the mouse</h2>
-    <p class="mt-5 max-w-[560px] text-base leading-relaxed text-slate">
-      Jump to any file with a few letters, search the whole project, filter the tree. Coming from Xcode or VS Code? Keep their shortcuts, or set your own.
-    </p>
-  </KeyboardDemo>
-</section>
+<Section
+  id="shortcuts"
+  title="Fast, without the mouse"
+  label="Keyboard first"
+  lead="Jump to any file with a few letters, search the whole project, filter the tree. Coming from Xcode or VS Code? Keep their shortcuts, or set your own."
+>
+  <Note side="left" top="15rem">Old habits<br />are welcome</Note>
+  <KeyboardDemo views={views} settings={settings} client:visible />
+</Section>

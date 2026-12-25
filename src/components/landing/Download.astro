@@ -24,12 +24,12 @@ const flower = await art('flower')
     </h2>
   </div>
   <p class="lead mt-8 max-w-[480px] text-balance md:mt-16">
-    Download the DMG, or install it with Homebrew. It updates itself once a day. Free and open source, forever.
+    Every line is on GitHub under the MIT License, to read, change or build yourself. Or just download it: free, and it keeps itself up to date.
   </p>
   <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
     <LinkButton href={site.download} look="ink" icon="apple" iconPosition="start" client:visible>Download for Mac</LinkButton>
     <LinkButton href={site.repo} look="mist" client:visible>View source</LinkButton>
   </div>
   <div class="mt-7 max-w-full"><CopyCommand command={site.brew} client:visible /></div>
-  <p class="mt-6 text-xs text-slate">macOS 15 or later · Liquid Glass on macOS 26</p>
+  <p class="mt-6 text-xs text-slate">macOS 15 or later · Liquid Glass on macOS 26 · {site.size}</p>
 </section>

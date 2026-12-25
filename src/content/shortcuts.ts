@@ -1,4 +1,4 @@
-// Keybinds of the app's three presets in 0.11.0, copied from Silica/Keybinds/Presets in dqhieu/Silica.
+// Keybinds of the app's three presets in 0.12.0, copied from Silica/Keybinds/Presets in dqhieu/Silica.
 // An empty list means the preset leaves that command without a keybind.
 
 export const presets = [
@@ -18,7 +18,9 @@ export const shortcuts: Shortcut[] = [
   { id: 'filter_tree_files', title: 'Filter Files', keys: { silica: ['⌥', '⌘', 'J'], vscode: ['⌥', '⌘', 'J'], xcode: ['⌥', '⌘', 'J'] } },
   { id: 'go_to_line', title: 'Go to Line', keys: { silica: ['⌘', 'L'], vscode: ['⌃', 'G'], xcode: ['⌘', 'L'] } },
   { id: 'toggle_preview', title: 'Toggle Preview', keys: { silica: ['⇧', '⌘', 'V'], vscode: ['⇧', '⌘', 'V'], xcode: ['⌥', '⌘', '⏎'] } },
-  { id: 'toggle_sidebar', title: 'Toggle Sidebar', keys: { silica: ['⌃', '⌘', 'S'], vscode: ['⌘', 'B'], xcode: ['⌘', '0'] } },
+  { id: 'toggle_side_by_side_preview', title: 'Toggle Editor and Preview Side by Side', keys: { silica: ['⌥', '⇧', '⌘', 'V'], vscode: ['⌥', '⇧', '⌘', 'V'], xcode: ['⌥', '⇧', '⌘', 'V'] } },
+  { id: 'toggle_sidebar', title: 'Toggle Left Sidebar', keys: { silica: ['⌃', '⌘', 'S'], vscode: ['⌘', 'B'], xcode: ['⌘', '0'] } },
+  { id: 'toggle_right_sidebar', title: 'Toggle Right Sidebar', keys: { silica: ['⌥', '⌘', 'B'], vscode: ['⌥', '⌘', 'B'], xcode: ['⌥', '⌘', '0'] } },
   { id: 'toggle_terminal', title: 'Toggle Terminal', keys: { silica: ['⌃', '`'], vscode: ['⌃', '`'], xcode: ['⇧', '⌘', 'Y'] } },
   { id: 'new_terminal', title: 'New Terminal', keys: { silica: ['⌃', '⇧', '`'], vscode: ['⌃', '⇧', '`'], xcode: ['⇧', '⌘', 'C'] } },
   { id: 'clear_terminal', title: 'Clear Terminal', keys: { silica: ['⌘', 'K'], vscode: ['⌘', 'K'], xcode: ['⌘', 'K'] } },

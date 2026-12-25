@@ -25,9 +25,9 @@ const news = releases.find((release) => release.title)!
         <span class="rounded-full bg-white px-3 py-1 font-medium whitespace-nowrap">New in {news.version.replace(/\.0$/, '')}</span>
         {news.title}
       </a>
-      <h1 class="h-hero mt-7 text-balance">Native speed. <br />Liquid Glass.</h1>
+      <h1 class="h-hero mt-7 text-balance">The fast, native <br class="max-md:hidden" />code editor for Mac</h1>
       <p class="lead mt-6 max-w-[510px] text-balance text-ink/75">
-        Silica is a fast, open source code editor made only for the Mac, in SwiftUI and AppKit.
+        Open source, made of Liquid Glass, and built in SwiftUI and AppKit.
       </p>
       <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
         <LinkButton href={site.download} look="ink" icon="apple" iconPosition="start" client:load>Download for Mac</LinkButton>

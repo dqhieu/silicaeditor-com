@@ -32,9 +32,9 @@ hydrated as React islands.
 - `src/assets/screenshots/`: windows of the app at 2560 × 1600, with transparent corners and
   no shadow. Each is there twice, as `-light` and `-dark`. `crops/` holds parts of them.
 - `src/assets/art/`: the crystal flower, whose petals are see-through, and the same flower as
-  pixels. In `flower-words-light.webp` and `-dark.webp` they bend the letters of "Clear as glass"
-  on the page's color, so those have to be made again if that heading, its font, its proportions
-  or the page's color changes.
+  pixels. `flower-bend.webp` says how its petals bend what is behind them, so it goes with this
+  flower only. `src/lib/petals.ts` draws the bent words, and `Flower.astro` lets visitors move
+  the flower over them.
 - `src/components/liquid-glass/`: the glass library, copied verbatim. Don't edit it;
   update it with `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json`.
 - `wrangler.jsonc`: the Worker's name, the domains it serves, and the preview links of pull

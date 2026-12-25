@@ -26,7 +26,4 @@ export const shots = async (name: string): Promise<Shots> => ({
 })
 export const crop = (name: string) => make(`crops/${name}`, [400, 800, 1280, 2000])
 // See-through all over, which takes AVIF half the bytes of WebP.
-const seeThrough = (name: string, quality: number) => make(`art/${name}`, [400, 700, 1400], { format: 'avif', quality })
-export const crystalFlower = () => seeThrough('flower', 60)
-/** The flower with the words "Clear as glass" bent by its petals. Without them it is out of place. */
-export const flowerOverWords = (mode: 'light' | 'dark') => seeThrough(`flower-words-${mode}`, 70)
+export const crystalFlower = () => make('art/flower', [400, 700, 1400], { format: 'avif', quality: 60 })

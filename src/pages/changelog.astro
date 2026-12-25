@@ -8,9 +8,9 @@ import { LinkButton } from '../components/ui/LinkButton'
 import { releases, unreleased } from '../content/changelog'
 import { site } from '../content/site'
 import Base from '../layouts/Base.astro'
-import { art } from '../lib/shots'
+import { crystalFlower } from '../lib/shots'
 
-const flower = await art('flower')
+const flower = await crystalFlower()
 const latest = releases[0]!
 const versions = releases.map(({ version, date }) => ({
   version,

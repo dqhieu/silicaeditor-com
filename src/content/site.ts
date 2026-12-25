@@ -7,6 +7,7 @@ export const site = {
   repo: 'https://github.com/dqhieu/Silica',
   // Always the newest DMG, so the site needs no change when a version ships.
   download: 'https://github.com/dqhieu/Silica/releases/latest',
+  // What the app itself reads to find updates.
+  feed: 'https://dqhieu.github.io/Silica/appcast.xml',
   brew: 'brew install --cask dqhieu/tap/silica',
-  requirements: 'Requires macOS 15 or later. Liquid Glass needs macOS 26.',
 }

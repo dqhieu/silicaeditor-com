@@ -1,0 +1,35 @@
+---
+import { site } from '../../content/site'
+import { art } from '../../lib/shots'
+import { CopyCommand } from '../ui/CopyCommand'
+import { LinkButton } from '../ui/LinkButton'
+
+const flower = await art('flower')
+---
+
+<section id="download" class="flex flex-col items-center px-4 text-center">
+  <div class="relative flex flex-col items-center">
+    <img
+      src={flower.src}
+      srcset={flower.srcSet}
+      sizes="(min-width: 768px) 25vw, 190px"
+      width={flower.width}
+      height={flower.height}
+      alt=""
+      loading="lazy"
+      class="pointer-events-none w-[190px] md:absolute md:top-1/2 md:left-1/2 md:w-[min(24vw,370px)] md:max-w-none md:-translate-x-1/2 md:-translate-y-[54%]"
+    />
+    <h2 class="text-[88px] leading-[0.92] font-medium tracking-[-0.055em] md:text-[min(13.4vw,210px)] md:leading-[1.15] md:whitespace-nowrap">
+      Clear as <br class="md:hidden" />glass
+    </h2>
+  </div>
+  <p class="lead mt-8 max-w-[480px] text-balance md:mt-16">
+    Download the DMG, or install it with Homebrew. It updates itself once a day. Free and open source, forever.
+  </p>
+  <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+    <LinkButton href={site.download} look="ink" icon="apple" iconPosition="start" client:visible>Download for Mac</LinkButton>
+    <LinkButton href={site.repo} look="mist" client:visible>View source</LinkButton>
+  </div>
+  <div class="mt-7 max-w-full"><CopyCommand command={site.brew} client:visible /></div>
+  <p class="mt-6 text-xs text-slate">macOS 15 or later · Liquid Glass on macOS 26</p>
+</section>

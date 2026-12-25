@@ -1,14 +1,38 @@
 ---
-// Holding page until the Paper design is readable: it has none of the design's layout.
-import { DownloadButton } from '../components/DownloadButton'
-import { site } from '../content/site'
+import Footer from '../components/Footer.astro'
+import Details from '../components/landing/Details.astro'
+import Download from '../components/landing/Download.astro'
+import Editing from '../components/landing/Editing.astro'
+import Git from '../components/landing/Git.astro'
+import Hero from '../components/landing/Hero.astro'
+import Keyboard from '../components/landing/Keyboard.astro'
+import Languages from '../components/landing/Languages.astro'
+import Native from '../components/landing/Native.astro'
+import Previews from '../components/landing/Previews.astro'
+import Terminal from '../components/landing/Terminal.astro'
+import Themes from '../components/landing/Themes.astro'
+import Why from '../components/landing/Why.astro'
 import Base from '../layouts/Base.astro'
 ---
 
 <Base>
-  <main class="grid min-h-dvh place-content-center justify-items-center gap-6 px-6 text-center">
-    <h1 class="text-4xl font-semibold tracking-tight">{site.name}</h1>
-    <p class="max-w-md text-neutral-600">{site.description}</p>
-    <DownloadButton client:load />
-  </main>
+  <div class="mx-auto max-w-[1632px] p-2 md:p-4">
+    <main>
+      <Hero />
+      <Languages />
+      <Why />
+      <div class="space-y-24 md:space-y-32 lg:space-y-44">
+        <Native />
+        <Git />
+        <Editing />
+        <Terminal />
+        <Keyboard />
+        <Themes />
+        <Previews />
+        <Details />
+        <Download />
+      </div>
+    </main>
+    <div class="mt-28 md:mt-36"><Footer /></div>
+  </div>
 </Base>

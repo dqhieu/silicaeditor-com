@@ -1,0 +1,68 @@
+---
+import { site } from '../content/site'
+import Logo from './Logo.astro'
+
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      ['Features', '/#features'],
+      ['Themes', '/#themes'],
+      ['Shortcuts', '/#shortcuts'],
+      ['Download', site.download],
+    ],
+  },
+  {
+    title: 'Open source',
+    links: [
+      ['GitHub', site.repo],
+      ['Changelog', '/changelog/'],
+      ['Issues', `${site.repo}/issues`],
+      ['Contributing', `${site.repo}/blob/main/CONTRIBUTING.md`],
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      ['MIT License', `${site.repo}/blob/main/LICENSE`],
+      ['Third-party licenses', `${site.repo}/tree/main/Silica/Resources/Licenses`],
+    ],
+  },
+]
+---
+
+<footer class="panel bg-mist px-5 pt-10 pb-5 md:px-12 md:pt-14 md:pb-5">
+  <div class="flex flex-col gap-10 md:flex-row md:justify-between">
+    <div class="flex flex-col gap-8 md:flex-col-reverse md:justify-end md:gap-12">
+      <Logo size="lg" />
+      <p class="max-w-sm text-sm leading-relaxed text-slate">
+        A lightweight, native code editor for macOS. Free and open source under the MIT License.
+      </p>
+    </div>
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-14 gap-y-8 lg:gap-x-20">
+      {
+        columns.map(({ title, links }) => (
+          <div>
+            <h2 class="text-sm font-medium">{title}</h2>
+            <ul class="mt-3 space-y-3 text-sm text-slate">
+              {links.map(([label, href]) => (
+                <li>
+                  <a class="transition-colors hover:text-ink" href={href}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+  <div class="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-1 rounded-2xl bg-white px-5 py-3.5 text-xs text-slate">
+    <p>
+      Silica by <a class="hover:text-ink" href="https://github.com/dqhieu">dqhieu</a> · Website designed with love by{' '}
+      <strong class="font-medium text-ink">@soycanopa</strong>
+    </p>
+    <p>Made for macOS 15 and later</p>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+// Screenshots of the app, in the sizes a browser can choose from. Call it from Astro
+// frontmatter: images are made at build time, and islands take the result as a prop.
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+
+export type Shot = { src: string; srcSet: string; width: number; height: number }
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  ['../assets/screenshots/*.webp', '../assets/crops/*.webp', '../assets/art/*.webp'],
+  { eager: true },
+)
+
+async function make(path: string, widths: number[]): Promise<Shot> {
+  const file = files[`../assets/${path}.webp`]?.default
+  if (!file) throw new Error(`No image at src/assets/${path}.webp`)
+  const image = await getImage({ src: file, format: 'webp', quality: 85, widths: widths.filter((w) => w <= file.width) })
+  return { src: image.src, srcSet: image.srcSet.attribute, width: file.width, height: file.height }
+}
+
+export const shot = (name: string, mode: 'light' | 'dark') => make(`screenshots/${name}-${mode}`, [640, 1024, 1600, 2560])
+export const crop = (name: string) => make(`crops/${name}`, [400, 800, 1280, 2000])
+export const art = (name: string) => make(`art/${name}`, [700, 1400, 2160])

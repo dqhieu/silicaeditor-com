@@ -1,0 +1,40 @@
+---
+import Screenshot from '../Screenshot.astro'
+import { Icon } from '../ui/icons'
+import Pill from '../ui/Pill.astro'
+import Heading from './Heading.astro'
+
+const can = [
+  'Stage single changes',
+  'Commit, amend, undo',
+  'Fetch, pull & push',
+  'Switch, merge & rename branches',
+  'Stash',
+  'Resolve conflicts',
+  'File & branch history',
+  'Line blame',
+]
+---
+
+<section id="git">
+  <Heading
+    title="Git, right next to your code"
+    lead="See what changed, stage it a line at a time, commit, branch and push. Even a stuck rebase gets a way out."
+  >
+    <Pill>
+      <span slot="icon" class="flex size-5 items-center justify-center rounded-full bg-ink text-white"><Icon name="branch" size={12} /></span>
+      Source control
+    </Pill>
+  </Heading>
+  <div class="panel panel-aurora mt-14 h-[460px] pt-5 pl-5 md:h-[600px] md:pt-12 md:pl-12 lg:h-[700px] lg:px-16 lg:pt-16">
+    <Screenshot
+      name="changes"
+      alt="Source Control in Silica: staged and unstaged files, the commit history, and a diff shown side by side with a Stage Change button on each change"
+      sizes="(min-width: 1024px) 1280px, (min-width: 768px) 1040px, 900px"
+      class="w-[900px] md:w-[1040px] lg:w-full"
+    />
+  </div>
+  <ul class="mx-auto mt-9 flex max-w-[930px] flex-wrap justify-center gap-2.5 px-4 text-sm text-slate">
+    {can.map((item) => <li class="rounded-full bg-mist px-3.5 py-1.5">{item}</li>)}
+  </ul>
+</section>

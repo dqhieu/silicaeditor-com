@@ -1,0 +1,54 @@
+---
+import type { Kind, Release } from '../../content/changelog'
+import Visual from './Visual.astro'
+
+type Props = { release: Release; latest?: boolean }
+const { release, latest = false } = Astro.props
+const { version, title, summary, visual, changes } = release
+
+const date = new Date(release.date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+const groups = (
+  [
+    ['new', 'New', 'bg-[#eaf1fd] text-[#2f62b5]'],
+    ['improved', 'Improved', 'bg-[#f3eefb] text-[#7446b0]'],
+    ['fixed', 'Fixed', 'bg-[#e9f7ee] text-[#24733f]'],
+  ] satisfies [Kind, string, string][]
+).filter(([kind]) => changes[kind])
+// The first release is all new.
+const kinds = groups.length ? groups.map(([kind]) => kind).join(' ') : 'new'
+---
+
+<article id={`v${version}`} data-release={version} data-kinds={kinds} class:list={['scroll-mt-8 border-line py-14 md:py-20', !latest && 'border-t']}>
+  <p class="flex items-center gap-2.5 text-sm text-slate">
+    <span class:list={['rounded-lg px-2.5 py-1 font-mono text-[13px]', latest ? 'bg-ink text-white' : 'bg-mist text-ink']}>{version}</span>
+    <time datetime={release.date}>{date}</time>
+    {latest && <span class="rounded-full bg-[#e9f7ee] px-2.5 py-0.5 text-xs font-medium text-[#24733f]">Latest</span>}
+    {visual === 'first' && <span class="rounded-full bg-mist px-2.5 py-0.5 text-xs">First release</span>}
+  </p>
+  {
+    title && (
+      <h2 class:list={['mt-5 font-medium tracking-[-0.04em] text-balance', summary ? 'text-[34px] leading-tight md:text-[44px]' : 'text-[28px] leading-tight md:text-[34px]']}>
+        {title}
+      </h2>
+    )
+  }
+  {!title && visual !== 'first' && <h2 class="sr-only">Version {version}</h2>}
+  {summary && <p class="lead mt-4 max-w-[620px]">{summary}</p>}
+  {visual && <Visual name={visual} />}
+  {
+    groups.map(([kind, label, colors]) => (
+      <div data-kind={kind} class="mt-7 grid gap-x-6 gap-y-3 md:grid-cols-[96px_1fr] [&[hidden]]:hidden">
+        <h3>
+          <span class:list={['inline-block rounded-full px-2.5 py-1 text-xs font-medium', colors]}>{label}</span>
+        </h3>
+        <ul class="space-y-3 text-[15px] leading-relaxed text-ink/90">
+          {changes[kind]!.map((change) => (
+            <li>
+              {change.split('`').map((part, index) => (index % 2 ? <code class="rounded-md bg-mist px-1.5 py-0.5 font-mono text-[13px]">{part}</code> : part))}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</article>

@@ -1,0 +1,92 @@
+---
+// The picture of a release.
+import { site } from '../../content/site'
+import type { Release } from '../../content/changelog'
+import { art } from '../../lib/shots'
+import Screenshot from '../Screenshot.astro'
+import { CopyCommand } from '../ui/CopyCommand'
+import PreviewCards from '../ui/PreviewCards.astro'
+
+type Props = { name: NonNullable<Release['visual']> }
+const { name } = Astro.props
+
+const windows = {
+  folding: ['folding', 'A Swift file in Silica with two blocks folded to a single line each'],
+  carets: ['carets', 'Four carets on four lines in Silica, one under the other'],
+  split: ['split', 'Three panes in one Silica window, with Swift, TypeScript and CSS files'],
+  git: ['changes', 'Source Control in Silica, with a diff shown side by side'],
+} as const
+const shown = name in windows ? windows[name as keyof typeof windows] : null
+
+const night = await art('night')
+const flower = await art('flower')
+const first = [
+  'Quick Open',
+  'Syntax highlighting',
+  'Themes',
+  'Markdown preview',
+  'Minimap',
+  'Find in Project',
+  'File management',
+  'Automatic updates',
+]
+const sizes = '(min-width: 768px) 860px, 640px'
+---
+
+{
+  shown && (
+    <div class="panel panel-aurora mt-8 h-[320px] pt-6 pl-5 md:h-[420px] md:pt-10 md:pl-10">
+      <Screenshot name={shown[0]} alt={shown[1]} sizes={sizes} class="w-[640px] md:w-[860px]" />
+    </div>
+  )
+}
+{
+  name === 'terminal' && (
+    <div class="panel panel-night mt-8 pt-6 pb-8 pl-5 md:pt-10 md:pl-10">
+      <img src={night.src} srcset={night.srcSet} sizes="1000px" alt="" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover object-[0%_100%]" />
+      <Screenshot name="terminal" mode="dark" alt="A terminal under the editor in Silica" sizes={sizes} class="w-[640px] md:w-[860px]" />
+    </div>
+  )
+}
+{
+  name === 'files' && (
+    <ul class="scroll-row mt-8 flex snap-x gap-3 lg:grid lg:grid-cols-3">
+      <PreviewCards cards={['csv', 'pdf', 'video']} />
+    </ul>
+  )
+}
+{name === 'brew' && <div class="mt-6"><CopyCommand command={site.brew} client:visible /></div>}
+{
+  name === 'borders' && (
+    <div class="mt-8 flex flex-wrap gap-4 text-sm">
+      <p class="flex h-36 w-60 items-end rounded-3xl bg-[linear-gradient(200deg,#dccdee,#d6e6f6)] p-4">
+        <span class="flex flex-1 justify-between rounded-xl border border-white/70 bg-white/45 px-3.5 py-2.5">
+          <strong class="font-medium">Glass</strong>
+          <span class="text-xs leading-5 text-slate">macOS 26</span>
+        </span>
+      </p>
+      <p class="flex h-36 w-60 items-end rounded-3xl bg-mist p-4">
+        <span class="flex flex-1 justify-between rounded-xl border border-line bg-white px-3.5 py-2.5">
+          <strong class="font-medium">Bordered</strong>
+          <span class="text-xs leading-5 text-slate">macOS 15+</span>
+        </span>
+      </p>
+    </div>
+  )
+}
+{
+  name === 'first' && (
+    <div class="panel panel-aurora mt-6 flex flex-col items-center gap-8 p-7 md:flex-row md:p-12">
+      <img src={flower.src} srcset={flower.srcSet} sizes="200px" alt="" loading="lazy" class="w-[170px] md:w-[200px]" />
+      <div>
+        <h2 class="text-[32px] font-medium tracking-[-0.035em]">First light</h2>
+        <p class="mt-2 leading-relaxed text-slate">A lightweight code editor for macOS, made of glass. Open a folder and start writing.</p>
+        <ul class="mt-4 flex flex-wrap gap-2 text-[13px]">
+          {first.map((item) => (
+            <li class="rounded-full bg-white/80 px-3 py-1.5">{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}

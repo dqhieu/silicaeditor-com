@@ -22,7 +22,8 @@ hydrated as React islands.
 - `src/content/`: the copy and data. `themes.ts` and `shortcuts.ts` follow the app's source,
   so update them when the app changes.
 - `src/assets/screenshots/`: windows of the app at 2560 × 1600, with transparent corners and
-  no shadow. `crops/` holds parts of them, and `art/` the sky, the night and the flower.
+  no shadow. `crops/` holds parts of them, and `art/` the sky, the night and the flower,
+  whose petals are see-through.
 - `src/components/liquid-glass/`: the glass library, copied verbatim. Don't edit it;
   update it with `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json`.
 - `wrangler.jsonc`: the Worker's name, the domains it serves, and the preview links of pull

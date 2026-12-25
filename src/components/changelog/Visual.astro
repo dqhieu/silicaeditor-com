@@ -2,7 +2,7 @@
 // The picture of a release.
 import { site } from '../../content/site'
 import type { Release } from '../../content/changelog'
-import { art } from '../../lib/shots'
+import { art, crystalFlower } from '../../lib/shots'
 import Screenshot from '../Screenshot.astro'
 import { CopyCommand } from '../ui/CopyCommand'
 import PreviewCards from '../ui/PreviewCards.astro'
@@ -19,7 +19,7 @@ const windows = {
 const shown = name in windows ? windows[name as keyof typeof windows] : null
 
 const night = await art('night')
-const flower = await art('flower')
+const flower = await crystalFlower()
 const first = [
   'Quick Open',
   'Syntax highlighting',

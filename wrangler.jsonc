@@ -8,7 +8,9 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Pull request builds run wrangler preview, which needs this block even when it is empty.
+  "previews": {}
   // Going live: uncomment (with a comma above). The next deploy then creates the DNS records
   // and certificates. Until then the site is only on its workers.dev address.
   // "routes": [

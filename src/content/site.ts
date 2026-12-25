@@ -5,6 +5,7 @@ export const site = {
   description:
     'An open source code editor for macOS, built in SwiftUI and AppKit and made of Liquid Glass. Fast, free, and ready with Git, a terminal, split panes and previews.',
   repo: 'https://github.com/dqhieu/Silica',
+  x: 'https://x.com/hieudinh_',
   // Always the newest DMG, so the site needs no change when a version ships.
   download: 'https://github.com/dqhieu/Silica/releases/latest',
   // The size of the newest DMG, rounded.

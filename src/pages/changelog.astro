@@ -12,7 +12,6 @@ import { art } from '../lib/shots'
 
 const flower = await art('flower')
 const latest = releases[0]!
-const days = (Date.parse(latest.date) - Date.parse(releases.at(-1)!.date)) / 86_400_000 + 1
 const versions = releases.map(({ version, date }) => ({
   version,
   day: new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
@@ -28,12 +27,8 @@ const versions = releases.map(({ version, date }) => ({
     <main>
       <section class="panel panel-details pb-20 md:pb-24 lg:min-h-[640px]">
         <Header />
-        <div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 pt-14 text-center md:pt-20 lg:pt-24">
-          <p class="inline-flex items-center gap-2.5 rounded-full border border-white/70 bg-white/40 p-1 pr-3.5 text-[13px]">
-            <span class="rounded-full bg-white px-3 py-1 font-medium">Changelog</span>
-            {releases.length} releases in {days} days
-          </p>
-          <h1 class="h-hero mt-7 text-balance">Every release, <br class="max-sm:hidden" />held up to the light.</h1>
+        <div class="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 pt-14 text-center md:pt-20 lg:pt-32">
+          <h1 class="h-hero text-balance">Every release, <br class="max-sm:hidden" />held up to the light.</h1>
           <p class="lead mt-6 max-w-[560px] text-balance">
             What changed in Silica, version by version. It updates itself once a day, so you're likely on the newest one already.
           </p>

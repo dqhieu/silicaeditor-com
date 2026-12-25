@@ -6,6 +6,7 @@ import { Keys } from '@/components/ui/Keys'
 import { SwapShot } from '@/components/ui/SwapShot'
 import { presets, shortcuts, type PresetId } from '@/content/shortcuts'
 import type { Shot } from '@/lib/shots'
+import { useMedia } from '@/lib/use-media'
 
 export type KeyboardView = { id: string; name: string; alt: string; shot: Shot }
 
@@ -20,12 +21,14 @@ const options = [
 export function KeyboardDemo({ views, settings, children }: Props) {
   const [viewId, setViewId] = useState(views[0]!.id)
   const [preset, setPreset] = useState<PresetId | 'custom'>('silica')
+  // Rows as wide as a tablet's would swell past the panel, which clips them. There the selection just moves.
+  const tooWide = useMedia('(min-width: 768px) and (max-width: 1023px)')
   const view = views.find((v) => v.id === viewId)!
   const keysOf = (id: string) => shortcuts.find((s) => s.id === id)!.keys[preset === 'custom' ? 'silica' : preset]
 
   return (
     <div className="panel panel-keys lg:min-h-[800px]">
-      <div className="px-5 pt-10 md:px-8 md:pt-14 lg:w-[432px] lg:pt-20 lg:pr-0 lg:pl-[72px]">
+      <div className="px-6 pt-10 md:px-8 md:pt-14 lg:w-[432px] lg:pt-20 lg:pr-0 lg:pl-[72px]">
         {children}
         <SegmentedControl
           aria-label="Shortcuts"
@@ -33,9 +36,10 @@ export function KeyboardDemo({ views, settings, children }: Props) {
           onValueChange={(next) => next !== null && setViewId(next)}
           orientation="vertical"
           data-glass-host=""
-          className="relative isolate mt-8 flex flex-col gap-2"
+          // The lens is drawn to 16px past this box and swells past the rows, so the box is wider.
+          className="relative isolate -mx-6 mt-8 flex flex-col gap-2 px-6 lg:-mx-12 lg:px-12"
         >
-          <GlassLens value={viewId} orientation="vertical" />
+          <GlassLens value={viewId} orientation="vertical" disabled={tooWide} />
           {views.map((item, index) => {
             const selected = item.id === viewId
             return (
@@ -54,7 +58,10 @@ export function KeyboardDemo({ views, settings, children }: Props) {
                   />
                 )}
                 <span className="relative z-20">{item.name}</span>
-                <span className="relative z-20">
+                {/* The lens draws the letters but not the caps around them: those fade in once it has landed. */}
+                <span
+                  className={`relative z-20 [&_kbd]:transition-colors [&_kbd]:duration-300 ${selected ? '[[data-glass-moving]_&]:[&_kbd]:border-transparent' : ''}`}
+                >
                   <Keys keys={keysOf(item.id)} />
                 </span>
               </SegmentedControlItem>

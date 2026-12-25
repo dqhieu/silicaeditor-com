@@ -12,11 +12,13 @@ import Previews from '../components/landing/Previews.astro'
 import Terminal from '../components/landing/Terminal.astro'
 import Themes from '../components/landing/Themes.astro'
 import Why from '../components/landing/Why.astro'
+import Nav from '../components/Nav.astro'
 import Base from '../layouts/Base.astro'
 ---
 
 <Base>
   <div class="mx-auto max-w-[1632px] p-2 md:p-4">
+    <Nav page="landing" />
     <main>
       <Hero />
       <Languages />

@@ -16,7 +16,9 @@
 }
 
 @layer base {
+  /* The glass draws a little past its buttons: never let that widen the page. */
   html {
+    overflow-x: clip;
     color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 24px;

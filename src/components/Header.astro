@@ -2,11 +2,16 @@
 import { site } from '../content/site'
 import Logo from './Logo.astro'
 import { LinkButton } from './ui/LinkButton'
+import { ThemeToggle } from './ui/ThemeToggle'
 ---
 
 <header class="relative z-10 grid grid-cols-[1fr_auto] items-center px-4 pt-4 md:px-7 md:pt-6">
   <a href="/" class="justify-self-start rounded-lg" aria-label="Silica, home"><Logo /></a>
-  <div class="justify-self-end">
-    <LinkButton href={site.download} look="white" size="md" icon="download" client:load>Get Silica</LinkButton>
+  <div class="flex gap-2 justify-self-end">
+    <ThemeToggle client:load />
+    {/* On a tablet the navigation leaves no room for the words. */}
+    <LinkButton href={site.download} look="white" size="md" icon="download" client:load>
+      <span class="md:max-lg:sr-only">Get Silica</span>
+    </LinkButton>
   </div>
 </header>

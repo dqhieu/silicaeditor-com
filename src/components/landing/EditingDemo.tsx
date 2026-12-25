@@ -2,10 +2,10 @@ import { useState } from 'react'
 
 import { InkTabs } from '@/components/ui/InkTabs'
 import { Keys } from '@/components/ui/Keys'
-import { SwapShot } from '@/components/ui/SwapShot'
-import type { Shot } from '@/lib/shots'
+import { SwapShots } from '@/components/ui/SwapShot'
+import type { Shots } from '@/lib/shots'
 
-export type EditingView = { id: string; name: string; text: string; keys?: string[]; alt: string; shot: Shot }
+export type EditingView = { id: string; name: string; text: string; keys?: string[]; alt: string; shot: Shots }
 
 export function EditingDemo({ views }: { views: EditingView[] }) {
   const [id, setId] = useState(views[0]!.id)
@@ -18,8 +18,8 @@ export function EditingDemo({ views }: { views: EditingView[] }) {
           <p className="max-w-[460px] text-[15px] leading-snug text-balance text-ink/80">{view.text}</p>
           {view.keys && <Keys keys={view.keys} />}
         </div>
-        <SwapShot
-          shot={view.shot}
+        <SwapShots
+          shots={view.shot}
           alt={view.alt}
           sizes="(min-width: 1024px) 1080px, (min-width: 768px) 900px, 760px"
           className="ml-5 w-[760px] md:ml-12 md:w-[900px] lg:mx-auto lg:w-[min(1080px,calc(100%-128px))]"

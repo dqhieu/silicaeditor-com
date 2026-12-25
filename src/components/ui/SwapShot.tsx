@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import type { Shot } from '@/lib/shots'
+import type { Shot, Shots } from '@/lib/shots'
 
 type Props = { shot: Shot; alt: string; sizes: string; className?: string }
 
@@ -39,4 +39,14 @@ export function SwapShot({ shot, alt, sizes, className = '' }: Props) {
       })}
     </div>
   )
+}
+
+/** The classes of a picture that is only there in one mode. One that is not shown is not loaded either, if lazy. */
+export const inMode = { light: 'dark:hidden', dark: 'hidden dark:block' }
+
+/** SwapShot in the mode the site is in. */
+export function SwapShots({ shots, className = '', ...rest }: Omit<Props, 'shot'> & { shots: Shots }) {
+  return (['light', 'dark'] as const).map((mode) => (
+    <SwapShot key={mode} shot={shots[mode]} className={`${className} ${inMode[mode]}`} {...rest} />
+  ))
 }

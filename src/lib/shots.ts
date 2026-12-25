@@ -18,10 +18,16 @@ async function make(path: string, widths: number[], to: { format: string; qualit
 }
 
 export const shot = (name: string, mode: 'light' | 'dark') => make(`screenshots/${name}-${mode}`, [640, 1024, 1600, 2560])
+/** A window in both modes, for what follows the site's own. */
+export type Shots = { light: Shot; dark: Shot }
+export const shots = async (name: string): Promise<Shots> => ({
+  light: await shot(name, 'light'),
+  dark: await shot(name, 'dark'),
+})
 export const crop = (name: string) => make(`crops/${name}`, [400, 800, 1280, 2000])
 export const art = (name: string) => make(`art/${name}`, [700, 1400, 2160])
 // See-through all over, which takes AVIF half the bytes of WebP.
 const seeThrough = (name: string, quality: number) => make(`art/${name}`, [400, 700, 1400], { format: 'avif', quality })
 export const crystalFlower = () => seeThrough('flower', 60)
 /** The flower with the words "Clear as glass" bent by its petals. Without them it is out of place. */
-export const flowerOverWords = () => seeThrough('flower-words-light', 70)
+export const flowerOverWords = (mode: 'light' | 'dark') => seeThrough(`flower-words-${mode}`, 70)

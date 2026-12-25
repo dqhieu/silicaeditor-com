@@ -9,7 +9,10 @@ const { cards = ['html', 'csv', 'pdf', 'video'], class: className } = Astro.prop
 
 const night = await art('night')
 const html = await crop('html')
-const csv = await crop('csv')
+const csv = [
+  { ...(await crop('csv-light')), show: 'dark:hidden' },
+  { ...(await crop('csv-dark')), show: 'hidden dark:block' },
+]
 const card = [
   'relative isolate flex h-[400px] w-[300px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[28px] p-5 md:w-[320px] lg:w-auto',
   className,
@@ -21,7 +24,7 @@ const title = 'mt-1.5 text-lg leading-snug font-medium tracking-[-0.02em]'
 
 {
   cards.includes('html') && (
-    <li class:list={[...card, 'bg-[linear-gradient(180deg,#d6e6f6,#e9e6f7)]']}>
+    <li class:list={[...card, 'bg-[linear-gradient(180deg,#d6e6f6,#e9e6f7)] dark:bg-[linear-gradient(180deg,#1b3560,#2c2a58)]']}>
       <img
         class:list={[picture, 'w-[calc(100%-40px)]']}
         src={html.src}
@@ -40,16 +43,18 @@ const title = 'mt-1.5 text-lg leading-snug font-medium tracking-[-0.02em]'
 {
   cards.includes('csv') && (
     <li class:list={[...card, 'bg-mist']}>
-      <img
-        class:list={[picture, 'w-[430px]']}
-        src={csv.src}
-        srcset={csv.srcSet}
-        sizes="430px"
-        width={csv.width}
-        height={csv.height}
-        alt="A CSV file of tide stations, shown as a table in Silica"
-        loading="lazy"
-      />
+      {csv.map((image) => (
+        <img
+          class:list={[picture, 'w-[430px]', image.show]}
+          src={image.src}
+          srcset={image.srcSet}
+          sizes="430px"
+          width={image.width}
+          height={image.height}
+          alt="A CSV file of tide stations, shown as a table in Silica"
+          loading="lazy"
+        />
+      ))}
       <p class={kind}>.csv .tsv</p>
       <h3 class={title}>Data reads as a table, not a run of commas</h3>
     </li>
@@ -61,15 +66,15 @@ const title = 'mt-1.5 text-lg leading-snug font-medium tracking-[-0.02em]'
       <div class="absolute top-7 left-1/2 h-[190px] w-[140px] -translate-x-1/2" aria-hidden="true">
         <div class="absolute inset-0 -rotate-6 rounded-lg bg-white shadow-md"></div>
         <div class="absolute inset-0 flex flex-col gap-2 rounded-lg bg-white p-4 shadow-[0_16px_36px_-14px_rgb(11_27_47/0.35)]">
-          <span class="h-1.5 w-2/3 rounded-full bg-ink"></span>
-          <span class="mt-1 h-1 rounded-full bg-line"></span>
-          <span class="h-1 rounded-full bg-line"></span>
-          <span class="h-1 w-3/4 rounded-full bg-line"></span>
+          <span class="h-1.5 w-2/3 rounded-full bg-night"></span>
+          <span class="mt-1 h-1 rounded-full bg-[#e6eaf0]"></span>
+          <span class="h-1 rounded-full bg-[#e6eaf0]"></span>
+          <span class="h-1 w-3/4 rounded-full bg-[#e6eaf0]"></span>
           <span class="mt-1 h-12 rounded-md bg-[linear-gradient(135deg,#d6e6f6,#e4dcf4)]"></span>
-          <span class="mt-1 h-1 rounded-full bg-line"></span>
-          <span class="h-1 w-5/6 rounded-full bg-line"></span>
+          <span class="mt-1 h-1 rounded-full bg-[#e6eaf0]"></span>
+          <span class="h-1 w-5/6 rounded-full bg-[#e6eaf0]"></span>
         </div>
-        <span class="absolute -right-5 bottom-5 inline-flex items-center gap-1.5 rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white shadow-lg">
+        <span class="absolute -right-5 bottom-5 inline-flex items-center gap-1.5 rounded-lg bg-night px-2.5 py-1.5 text-xs text-white shadow-lg">
           <Icon name="lock" size={13} />Password
         </span>
       </div>

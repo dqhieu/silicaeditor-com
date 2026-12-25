@@ -10,7 +10,7 @@ function Label({ name, dark = false }: { name: string; dark?: boolean }) {
   return (
     <p
       className={`absolute z-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-medium whitespace-nowrap shadow-lg ${
-        dark ? 'right-5 bottom-full mb-3 bg-ink text-white max-lg:right-auto max-lg:left-3' : 'bottom-full left-0 mb-3 bg-white text-ink'
+        dark ? 'right-5 bottom-full mb-3 bg-night text-white max-lg:right-auto max-lg:left-3' : 'bottom-full left-0 mb-3 bg-white text-night'
       }`}
     >
       <span

@@ -5,7 +5,10 @@ import { CopyCommand } from '../ui/CopyCommand'
 import { LinkButton } from '../ui/LinkButton'
 
 const flower = await crystalFlower()
-const overWords = await flowerOverWords()
+const overWords = [
+  { ...(await flowerOverWords('light')), show: 'md:block md:dark:hidden' },
+  { ...(await flowerOverWords('dark')), show: 'md:dark:block' },
+]
 ---
 
 <section id="download" class="flex flex-col items-center px-4 text-center">
@@ -22,16 +25,23 @@ const overWords = await flowerOverWords()
     />
     {/* Over the words, it holds what its petals make of the letters behind them. So it covers the
         heading at one place and one size, both in proportion to the letters. */}
-    <img
-      src={overWords.src}
-      srcset={overWords.srcSet}
-      sizes="min(22vw, 345px)"
-      width={overWords.width}
-      height={overWords.height}
-      alt=""
-      loading="lazy"
-      class="pointer-events-none absolute top-1/2 left-1/2 hidden w-[min(22vw,345px)] max-w-none -translate-x-1/2 -translate-y-[54%] md:block"
-    />
+    {
+      overWords.map((image) => (
+        <img
+          src={image.src}
+          srcset={image.srcSet}
+          sizes="min(22vw, 345px)"
+          width={image.width}
+          height={image.height}
+          alt=""
+          loading="lazy"
+          class:list={[
+            'pointer-events-none absolute top-1/2 left-1/2 hidden w-[min(22vw,345px)] max-w-none -translate-x-1/2 -translate-y-[54%]',
+            image.show,
+          ]}
+        />
+      ))
+    }
     <h2 class="text-[88px] leading-[0.92] font-medium tracking-[-0.055em] md:text-[min(13.7vw,215px)] md:leading-[1.15] md:whitespace-nowrap">
       Clear as <br class="md:hidden" />glass
     </h2>

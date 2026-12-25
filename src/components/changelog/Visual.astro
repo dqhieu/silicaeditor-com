@@ -59,14 +59,14 @@ const sizes = '(min-width: 768px) 860px, 640px'
 {
   name === 'borders' && (
     <div class="mt-8 flex flex-wrap gap-4 text-sm">
-      <p class="flex h-36 w-60 items-end rounded-3xl bg-[linear-gradient(200deg,#dccdee,#d6e6f6)] p-4">
-        <span class="flex flex-1 justify-between rounded-xl border border-white/70 bg-white/45 px-3.5 py-2.5">
+      <p class="flex h-36 w-60 items-end rounded-3xl bg-[linear-gradient(200deg,#dccdee,#d6e6f6)] dark:bg-[linear-gradient(200deg,#40366f,#1b3560)] p-4">
+        <span class="flex flex-1 justify-between rounded-xl border border-rim bg-white/45 dark:bg-white/10 px-3.5 py-2.5">
           <strong class="font-medium">Glass</strong>
           <span class="text-xs leading-5 text-slate">macOS 26</span>
         </span>
       </p>
       <p class="flex h-36 w-60 items-end rounded-3xl bg-mist p-4">
-        <span class="flex flex-1 justify-between rounded-xl border border-line bg-white px-3.5 py-2.5">
+        <span class="flex flex-1 justify-between rounded-xl border border-line bg-card px-3.5 py-2.5">
           <strong class="font-medium">Bordered</strong>
           <span class="text-xs leading-5 text-slate">macOS 15+</span>
         </span>
@@ -83,7 +83,7 @@ const sizes = '(min-width: 768px) 860px, 640px'
         <p class="mt-2 leading-relaxed text-slate">A lightweight code editor for macOS, made of glass. Open a folder and start writing.</p>
         <ul class="mt-4 flex flex-wrap gap-2 text-[13px]">
           {first.map((item) => (
-            <li class="rounded-full bg-white/80 px-3 py-1.5">{item}</li>
+            <li class="rounded-full bg-card/80 px-3 py-1.5">{item}</li>
           ))}
         </ul>
       </div>

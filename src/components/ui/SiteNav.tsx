@@ -12,13 +12,11 @@ const links: { id: NavId; label: string; href: string }[] = [
   { id: 'changelog', label: 'Changelog', href: '/changelog/' },
 ]
 
-/** The landing page's part at the upper third of the window. What follows Themes is about features again. */
+/** The landing page's part at the upper third of the window. Themes holds for all that follows it, so the lens never goes back on the way down. */
 function partInView(): NavId {
-  const line = innerHeight / 3
-  const box = (id: string) => document.getElementById(id)!.getBoundingClientRect()
-  const themes = box('themes')
-  if (themes.top <= line && themes.bottom > line) return 'themes'
-  return box('features').top <= line ? 'features' : 'overview'
+  const reached = (id: string) => document.getElementById(id)!.getBoundingClientRect().top <= innerHeight / 3
+  if (reached('themes')) return 'themes'
+  return reached('features') ? 'features' : 'overview'
 }
 
 /** The site's sections on a frosted track, with the one you are in under the lens. */

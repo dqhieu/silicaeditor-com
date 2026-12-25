@@ -8,7 +8,8 @@ import { presets, shortcuts, type PresetId } from '@/content/shortcuts'
 import type { Shots } from '@/lib/shots'
 import { useMedia } from '@/lib/use-media'
 
-export type KeyboardView = { id: string; name: string; alt: string; shot: Shots }
+/** `at` is the part of the window to show where it is wider than its stage: its left, unless set. */
+export type KeyboardView = { id: string; name: string; alt: string; shot: Shots; at?: 'start' | 'center' | 'end' }
 
 type Props = { views: KeyboardView[]; settings: Shots }
 
@@ -17,6 +18,13 @@ const options = [
   ...order.map((id) => ({ id: id as PresetId | 'custom', name: presets.find((p) => p.id === id)!.name as string })),
   { id: 'custom' as const, name: 'Custom' },
 ]
+
+// The stage has padding on its left only, so the gap on the right is part of these.
+const places = {
+  start: 'left-0',
+  center: 'left-[min(0px,50%-368px)] sm:left-[min(0px,50%-442px)]',
+  end: 'left-[min(0px,100%-736px)] sm:left-[min(0px,100%-884px)]',
+}
 
 export function KeyboardDemo({ views, settings }: Props) {
   const [viewId, setViewId] = useState(views[0]!.id)
@@ -86,10 +94,10 @@ export function KeyboardDemo({ views, settings }: Props) {
           ))}
         </SegmentedControl>
       </div>
-      <div className="relative isolate h-[340px] overflow-hidden pt-6 pl-4 max-lg:border-t max-lg:border-line sm:h-[440px] sm:pl-6 lg:h-[430px]">
+      <div className="relative isolate h-[340px] overflow-hidden pt-6 pl-4 max-lg:border-t max-lg:border-line sm:h-[440px] sm:pl-6 lg:h-[472px]">
         {/* Drawn by src/components/pixels/Stage.astro. */}
         <canvas data-stage="sea" className="pixels absolute inset-0 -z-10 size-full" aria-hidden />
-        <SwapShots shots={view.shot} alt={view.alt} sizes="860px" className="w-[720px] sm:w-[860px]" />
+        <SwapShots shots={view.shot} alt={view.alt} sizes="860px" className={`w-[720px] transition-[left] duration-300 ease-out motion-reduce:transition-none sm:w-[860px] ${places[view.at ?? 'start']}`} />
         {preset === 'custom' &&
           (['light', 'dark'] as const).map((mode) => (
             <img

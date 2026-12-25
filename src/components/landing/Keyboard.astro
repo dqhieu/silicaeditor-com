@@ -36,6 +36,20 @@ const views: KeyboardView[] = [
     alt: 'Three selected lines of Swift commented out in Silica',
     shot: await shots('comment'),
   },
+  {
+    id: 'toggle_side_by_side_preview',
+    name: 'Side by side preview',
+    alt: 'A Markdown file in Silica with its preview beside it, in the same pane',
+    shot: await shots('sidebyside'),
+    at: 'center',
+  },
+  {
+    id: 'toggle_right_sidebar',
+    name: 'Right sidebar',
+    alt: 'The outline of a Swift file in the right sidebar of Silica, listing its types and functions',
+    shot: await shots('outline'),
+    at: 'end',
+  },
 ]
 const settings = await shots('settings-keybinds-silica')
 ---

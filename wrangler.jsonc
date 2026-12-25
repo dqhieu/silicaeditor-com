@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "silicaeditor-com",
+  "compatibility_date": "2026-12-23",
+  // Static files only: Cloudflare serves dist/ without running any Worker code.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Deploying creates the DNS records and certificates for these.
+  "routes": [
+    { "pattern": "silicaeditor.com", "custom_domain": true },
+    { "pattern": "www.silicaeditor.com", "custom_domain": true }
+  ]
+}

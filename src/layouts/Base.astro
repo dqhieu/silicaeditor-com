@@ -1,0 +1,30 @@
+---
+import '../styles/global.css'
+import { getImage } from 'astro:assets'
+import icon from '../assets/app-icon.png'
+import { site } from '../content/site'
+
+type Props = { title?: string; description?: string }
+const { title = site.title, description = site.description } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const favicon = await getImage({ src: icon, width: 64, format: 'png' })
+const touchIcon = await getImage({ src: icon, width: 180, format: 'png' })
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body class="font-sans antialiased"><slot /></body>
+</html>

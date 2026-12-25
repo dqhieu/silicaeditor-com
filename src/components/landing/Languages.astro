@@ -3,7 +3,9 @@ import type { ImageMetadata } from 'astro'
 import { languages } from '../../content/languages'
 
 const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/languages/*.svg', { eager: true })
-const items = languages.map(([id, name]) => ({ name, src: logos[`../../assets/languages/${id}.svg`]!.default.src }))
+// Drawn in black, so they are turned over in dark mode, with their colors kept.
+const black = ['bash', 'markdown', 'rust', 'yaml']
+const items = languages.map(([id, name]) => ({ name, black: black.includes(id), src: logos[`../../assets/languages/${id}.svg`]!.default.src }))
 ---
 
 <section id="languages" class="overflow-hidden pt-20 md:pt-14">
@@ -16,9 +18,9 @@ const items = languages.map(([id, name]) => ({ name, src: logos[`../../assets/la
       {
         [0, 1].map((copy) => (
           <ul class="flex gap-3 pr-3" aria-hidden={copy === 1 ? 'true' : undefined}>
-            {items.map(({ name, src }) => (
-              <li class="flex h-14 items-center gap-3 rounded-full bg-white px-6 text-[17px] font-medium shadow-[0_8px_24px_-8px_rgb(11_27_47/0.14),0_0_0_1px_rgb(11_27_47/0.04)]">
-                <img src={src} alt="" width="22" height="22" class="size-[22px] object-contain" />
+            {items.map(({ name, black, src }) => (
+              <li class="flex h-14 items-center gap-3 rounded-full bg-card px-6 text-[17px] font-medium shadow-[0_8px_24px_-8px_rgb(11_27_47/0.14),0_0_0_1px_rgb(11_27_47/0.04)] dark:shadow-none dark:ring-1 dark:ring-rim">
+                <img src={src} alt="" width="22" height="22" class:list={['size-[22px] object-contain', black && 'dark:hue-rotate-180 dark:invert']} />
                 {name}
               </li>
             ))}

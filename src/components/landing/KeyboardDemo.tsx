@@ -3,14 +3,14 @@ import { useState, type ReactNode } from 'react'
 
 import { GlassLens } from '@/components/liquid-glass'
 import { Keys } from '@/components/ui/Keys'
-import { SwapShot } from '@/components/ui/SwapShot'
+import { inMode, SwapShots } from '@/components/ui/SwapShot'
 import { presets, shortcuts, type PresetId } from '@/content/shortcuts'
-import type { Shot } from '@/lib/shots'
+import type { Shots } from '@/lib/shots'
 import { useMedia } from '@/lib/use-media'
 
-export type KeyboardView = { id: string; name: string; alt: string; shot: Shot }
+export type KeyboardView = { id: string; name: string; alt: string; shot: Shots }
 
-type Props = { views: KeyboardView[]; settings: Shot; children?: ReactNode }
+type Props = { views: KeyboardView[]; settings: Shots; children?: ReactNode }
 
 const order: PresetId[] = ['silica', 'xcode', 'vscode']
 const options = [
@@ -46,7 +46,7 @@ export function KeyboardDemo({ views, settings, children }: Props) {
               <SegmentedControlItem
                 key={item.id}
                 value={item.id}
-                className={`relative flex h-[52px] w-full cursor-pointer items-center justify-between rounded-2xl border border-white/70 bg-white/35 pr-3 pl-4 text-[15px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] ${
+                className={`relative flex h-[52px] w-full cursor-pointer items-center justify-between rounded-2xl border border-rim bg-white/35 dark:bg-white/6 pr-3 pl-4 text-[15px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] ${
                   selected ? 'font-medium text-ink' : 'text-slate hover:bg-white/60'
                 } ${index > 2 ? 'max-lg:hidden' : ''}`}
               >
@@ -54,7 +54,7 @@ export function KeyboardDemo({ views, settings, children }: Props) {
                   <span
                     aria-hidden
                     data-glass-highlight=""
-                    className="absolute inset-0 rounded-2xl bg-white [[data-glass-moving]_&]:opacity-0"
+                    className="absolute inset-0 rounded-2xl bg-white dark:bg-[#424d6b] [[data-glass-moving]_&]:opacity-0"
                   />
                 )}
                 <span className="relative z-20">{item.name}</span>
@@ -80,7 +80,7 @@ export function KeyboardDemo({ views, settings, children }: Props) {
               key={option.id}
               value={option.id}
               className={`cursor-pointer rounded-full border px-3 py-1 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] ${
-                option.id === preset ? 'border-ink bg-ink text-white' : 'border-transparent bg-white text-ink hover:bg-white/70'
+                option.id === preset ? 'border-ink bg-ink text-paper' : 'border-transparent bg-card text-ink hover:bg-card/70'
               } ${option.id === 'custom' && preset !== 'custom' ? 'border-dashed border-slate/60! bg-transparent' : ''}`}
             >
               {option.name}
@@ -89,23 +89,26 @@ export function KeyboardDemo({ views, settings, children }: Props) {
         </SegmentedControl>
       </div>
       <div className="relative mt-10 h-[380px] pl-5 md:h-[440px] md:pl-8 lg:absolute lg:top-[88px] lg:left-[484px] lg:mt-0 lg:h-auto lg:pl-0">
-        <SwapShot
-          shot={view.shot}
+        <SwapShots
+          shots={view.shot}
           alt={view.alt}
           sizes="(min-width: 1024px) 1040px, 860px"
           className="w-[760px] md:w-[860px] lg:w-[1040px]"
         />
-        {preset === 'custom' && (
-          <img
-            src={settings.src}
-            srcSet={settings.srcSet}
-            sizes="600px"
-            width={settings.width}
-            height={settings.height}
-            alt="The Keybinds page of Silica's settings, where you can record a keybind for any command"
-            className="app-window appear absolute top-[8%] left-10 w-[330px] md:left-24 md:w-[520px] lg:left-20 lg:w-[620px]"
-          />
-        )}
+        {preset === 'custom' &&
+          (['light', 'dark'] as const).map((mode) => (
+            <img
+              key={mode}
+              loading="lazy"
+              src={settings[mode].src}
+              srcSet={settings[mode].srcSet}
+              sizes="600px"
+              width={settings[mode].width}
+              height={settings[mode].height}
+              alt="The Keybinds page of Silica's settings, where you can record a keybind for any command"
+              className={`app-window appear absolute top-[8%] left-10 w-[330px] md:left-24 md:w-[520px] lg:left-20 lg:w-[620px] ${inMode[mode]}`}
+            />
+          ))}
       </div>
     </div>
   )

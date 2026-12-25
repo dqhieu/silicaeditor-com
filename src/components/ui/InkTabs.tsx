@@ -11,7 +11,7 @@ type Props<T extends string> = {
 
 // The lens takes the color of the label it lands on from the option itself, not from what is in
 // it, so the colors are set on the options.
-/** Tabs on a white track with a dark glass lens. On a narrow screen the row scrolls. */
+/** Tabs with a glass lens in the color of ink. On a narrow screen the row scrolls. */
 export function InkTabs<T extends string>({ label, options, value, onChange }: Props<T>) {
   return (
     // A row that scrolls clips what is in it: the padding is room for the lens in motion, which
@@ -22,7 +22,7 @@ export function InkTabs<T extends string>({ label, options, value, onChange }: P
         size="lg"
         value={value}
         onValueChange={onChange}
-        className="mx-auto bg-white shadow-[0_8px_30px_-10px_rgb(11_27_47/0.18),0_0_0_1px_rgb(11_27_47/0.05)] [&_[role=radio]]:text-slate! [&:not([data-glass-traveling])_[aria-checked=true]]:text-white!"
+        className="mx-auto bg-card! shadow-[0_8px_30px_-10px_rgb(11_27_47/0.18),0_0_0_1px_rgb(11_27_47/0.05)] [&_[role=radio]]:text-slate! [&:not([data-glass-traveling])_[aria-checked=true]]:text-paper!"
         highlightClassName="bg-ink"
         options={options.map((option) => ({
           value: option.value,

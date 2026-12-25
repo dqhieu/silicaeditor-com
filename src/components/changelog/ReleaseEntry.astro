@@ -9,9 +9,9 @@ const { version, title, summary, visual, changes } = release
 const date = new Date(release.date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 const groups = (
   [
-    ['new', 'New', 'bg-[#eaf1fd] text-[#2f62b5]'],
-    ['improved', 'Improved', 'bg-[#f3eefb] text-[#7446b0]'],
-    ['fixed', 'Fixed', 'bg-[#e9f7ee] text-[#24733f]'],
+    ['new', 'New', 'bg-[#eaf1fd] text-[#2f62b5] dark:bg-[#1b3160] dark:text-[#a9c8ff]'],
+    ['improved', 'Improved', 'bg-[#f3eefb] text-[#7446b0] dark:bg-[#33275a] dark:text-[#d3bcfb]'],
+    ['fixed', 'Fixed', 'bg-[#e9f7ee] text-[#24733f] dark:bg-[#143c2e] dark:text-[#9be0b4]'],
   ] satisfies [Kind, string, string][]
 ).filter(([kind]) => changes[kind])
 // The first release is all new.
@@ -20,9 +20,9 @@ const kinds = groups.length ? groups.map(([kind]) => kind).join(' ') : 'new'
 
 <article id={`v${version}`} data-release={version} data-kinds={kinds} class:list={['scroll-mt-8 border-line py-14 md:py-20', !latest && 'border-t']}>
   <p class="flex items-center gap-2.5 text-sm text-slate">
-    <span class:list={['rounded-lg px-2.5 py-1 font-mono text-[13px]', latest ? 'bg-ink text-white' : 'bg-mist text-ink']}>{version}</span>
+    <span class:list={['rounded-lg px-2.5 py-1 font-mono text-[13px]', latest ? 'bg-ink text-paper' : 'bg-mist text-ink']}>{version}</span>
     <time datetime={release.date}>{date}</time>
-    {latest && <span class="rounded-full bg-[#e9f7ee] px-2.5 py-0.5 text-xs font-medium text-[#24733f]">Latest</span>}
+    {latest && <span class="rounded-full bg-[#e9f7ee] px-2.5 py-0.5 text-xs font-medium text-[#24733f] dark:bg-[#143c2e] dark:text-[#9be0b4]">Latest</span>}
     {visual === 'first' && <span class="rounded-full bg-mist px-2.5 py-0.5 text-xs">First release</span>}
   </p>
   {

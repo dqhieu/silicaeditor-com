@@ -3,13 +3,13 @@ import type { ReactNode } from 'react'
 import { GlassButton, GlassLayer } from '@/components/liquid-glass'
 import { Icon, type IconName } from './icons'
 
-// Light looks are frosted glass with this much white in it.
-const whites = { white: '#ffffffe6', mist: '#f3f5f9e6', glass: '#ffffff66' }
+// All but the ink look are frosted glass with this color in it, which is another in dark mode.
+const fills = { white: 'var(--color-glass-white)', mist: 'var(--color-glass-mist)', glass: 'var(--color-glass-clear)' }
 
 type Props = {
   href: string
   children?: ReactNode
-  look?: 'ink' | keyof typeof whites
+  look?: 'ink' | keyof typeof fills
   size?: 'md' | 'lg'
   icon?: IconName
   iconPosition?: 'start' | 'end'
@@ -27,7 +27,7 @@ export function LinkButton({ href, children, look = 'glass', size = 'lg', icon, 
         material="tinted"
         icon={icon && <Icon name={icon} />}
         iconPosition={iconPosition}
-        className="bg-ink font-medium! text-white"
+        className="bg-ink font-medium! text-paper"
       >
         <a href={href}>{children}</a>
       </GlassButton>
@@ -36,12 +36,12 @@ export function LinkButton({ href, children, look = 'glass', size = 'lg', icon, 
     <a
       href={href}
       data-glass-host=""
-      style={{ backgroundColor: whites[look] }}
+      style={{ backgroundColor: fills[look] }}
       className={`relative isolate inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap text-ink outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 ${
         size === 'lg' ? 'h-12 px-6 text-[15px]' : 'h-10 px-5 text-sm'
       }`}
     >
-      <GlassLayer surface="frosted" look={{ color: whites[look], adaptive: false }} />
+      <GlassLayer surface="frosted" look={{ color: fills[look], adaptive: false }} />
       {icon && iconPosition === 'start' && <Icon name={icon} />}
       {children}
       {count && <span className="ml-1 font-mono text-xs opacity-60">{count}</span>}

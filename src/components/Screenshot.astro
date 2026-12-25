@@ -1,21 +1,33 @@
 ---
 // A window of the app, from src/assets/screenshots by its name without -light or -dark.
-import { shot } from '../lib/shots'
+// It follows the site's mode, unless `mode` sets one.
+import { shot, shots } from '../lib/shots'
 
 type Props = { name: string; alt: string; sizes: string; mode?: 'light' | 'dark'; eager?: boolean; class?: string }
-const { name, alt, sizes, mode = 'light', eager = false, class: className } = Astro.props
-const image = await shot(name, mode)
+const { name, alt, sizes, mode, eager = false, class: className } = Astro.props
+const both = mode ? null : await shots(name)
+const images = both
+  ? [
+      { ...both.light, show: 'dark:hidden' },
+      { ...both.dark, show: 'hidden dark:block' },
+    ]
+  : [{ ...(await shot(name, mode!)), show: '' }]
 ---
 
-<img
-  src={image.src}
-  srcset={image.srcSet}
-  sizes={sizes}
-  width={image.width}
-  height={image.height}
-  alt={alt}
-  loading={eager ? 'eager' : 'lazy'}
-  fetchpriority={eager ? 'high' : 'auto'}
-  decoding="async"
-  class:list={['app-window', className]}
-/>
+{
+  images.map((image) => (
+    // Lazy even at the top of the page: a browser loads an eager picture that is not shown.
+    <img
+      src={image.src}
+      srcset={image.srcSet}
+      sizes={sizes}
+      width={image.width}
+      height={image.height}
+      alt={alt}
+      loading="lazy"
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+      class:list={['app-window', image.show, className]}
+    />
+  ))
+}

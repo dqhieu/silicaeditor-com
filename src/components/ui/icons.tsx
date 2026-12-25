@@ -1,4 +1,13 @@
-import { ArrowRight02Icon, Copy01Icon, GitBranchIcon, RssIcon, SquareLock02Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import {
+  ArrowRight02Icon,
+  Copy01Icon,
+  GitBranchIcon,
+  Moon02Icon,
+  RssIcon,
+  SquareLock02Icon,
+  Sun03Icon,
+  Tick02Icon,
+} from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 
 const strokes = {
@@ -7,6 +16,8 @@ const strokes = {
   branch: GitBranchIcon,
   feed: RssIcon,
   lock: SquareLock02Icon,
+  moon: Moon02Icon,
+  sun: Sun03Icon,
   tick: Tick02Icon,
 }
 

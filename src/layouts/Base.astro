@@ -21,6 +21,24 @@ const touchIcon = await getImage({ src: icon, width: 180, format: 'png' })
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
+    {/* Before anything is drawn, so a dark page never starts out light. */}
+    <script is:inline>
+      ;(() => {
+        const system = matchMedia('(prefers-color-scheme: dark)')
+        const apply = () => {
+          let choice
+          try {
+            choice = localStorage.getItem('theme')
+          } catch {}
+          document.documentElement.classList.toggle('dark', choice ? choice === 'dark' : system.matches)
+        }
+        apply()
+        system.addEventListener('change', apply)
+        // Chosen in another tab, or on a page since left with the back button.
+        addEventListener('storage', apply)
+        addEventListener('pageshow', (event) => event.persisted && apply())
+      })()
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

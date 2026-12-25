@@ -69,7 +69,7 @@ export function SiteNav({ page }: { page: Page }) {
     <nav
       aria-label="Main"
       data-glass-host=""
-      className="relative isolate inline-flex items-center gap-1 rounded-full bg-[#e3e9f1]/85 p-1 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.5),0_6px_20px_-8px_rgb(11_27_47/0.18)] text-sm font-medium text-ink backdrop-blur-xl"
+      className="relative isolate inline-flex items-center gap-1 rounded-full bg-[#e3e9f1]/85 dark:bg-[#16213f]/85 p-1 shadow-[inset_0_0_0_1px_var(--color-rim),0_6px_20px_-8px_rgb(11_27_47/0.18)] text-sm font-medium text-ink backdrop-blur-xl"
     >
       <GlassLens value={active} orientation="horizontal" />
       {links.map((link) => (
@@ -86,7 +86,7 @@ export function SiteNav({ page }: { page: Page }) {
             {link.id === active && (
               <span
                 data-glass-highlight=""
-                className="absolute inset-0 rounded-full bg-white shadow-[0_2px_8px_-2px_rgb(11_27_47/0.16)] [[data-glass-moving]_&]:opacity-0"
+                className="absolute inset-0 rounded-full bg-white dark:bg-[#424d6b] shadow-[0_2px_8px_-2px_rgb(11_27_47/0.16)] [[data-glass-moving]_&]:opacity-0"
               />
             )}
             <span className="relative z-20">{link.label}</span>

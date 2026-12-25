@@ -58,11 +58,11 @@ export function ReleaseNav({ versions }: Props) {
                 href={`#v${version}`}
                 aria-current={version === active ? 'true' : undefined}
                 className={`flex items-center justify-between gap-3 rounded-full px-3.5 py-2 font-mono text-[13px] transition-colors lg:rounded-xl ${
-                  version === active ? 'bg-ink text-white' : 'text-ink max-lg:bg-mist hover:bg-mist'
+                  version === active ? 'bg-ink text-paper' : 'text-ink max-lg:bg-mist hover:bg-mist'
                 }`}
               >
                 {version}
-                <span className={`font-sans text-xs max-lg:hidden ${version === active ? 'text-white/70' : 'text-slate'}`}>{day}</span>
+                <span className={`font-sans text-xs max-lg:hidden ${version === active ? 'text-paper/70' : 'text-slate'}`}>{day}</span>
               </a>
             </li>
           ))}
@@ -72,7 +72,7 @@ export function ReleaseNav({ versions }: Props) {
       <GlassTabs
         aria-label="Show changes that are"
         size="sm"
-        className="mt-4 bg-mist"
+        className="mt-4 bg-mist!"
         options={filters}
         value={show}
         onValueChange={setShow}

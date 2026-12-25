@@ -21,4 +21,7 @@ export const shot = (name: string, mode: 'light' | 'dark') => make(`screenshots/
 export const crop = (name: string) => make(`crops/${name}`, [400, 800, 1280, 2000])
 export const art = (name: string) => make(`art/${name}`, [700, 1400, 2160])
 // See-through all over, which takes AVIF half the bytes of WebP.
-export const crystalFlower = () => make('art/flower', [400, 700, 1400], { format: 'avif', quality: 60 })
+const seeThrough = (name: string, quality: number) => make(`art/${name}`, [400, 700, 1400], { format: 'avif', quality })
+export const crystalFlower = () => seeThrough('flower', 60)
+/** The flower with the words "Clear as glass" bent by its petals. Without them it is out of place. */
+export const flowerOverWords = () => seeThrough('flower-words-light', 70)

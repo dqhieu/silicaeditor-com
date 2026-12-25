@@ -1,24 +1,36 @@
 ---
 import { site } from '../../content/site'
-import { crystalFlower } from '../../lib/shots'
+import { crystalFlower, flowerOverWords } from '../../lib/shots'
 import { CopyCommand } from '../ui/CopyCommand'
 import { LinkButton } from '../ui/LinkButton'
 
 const flower = await crystalFlower()
+const overWords = await flowerOverWords()
 ---
 
 <section id="download" class="flex flex-col items-center px-4 text-center">
   <div class="relative flex flex-col items-center">
-    {/* The petals are see-through, so the letters behind them can be read. */}
     <img
       src={flower.src}
       srcset={flower.srcSet}
-      sizes="(min-width: 768px) 22vw, 175px"
+      sizes="175px"
       width={flower.width}
       height={flower.height}
       alt=""
       loading="lazy"
-      class="pointer-events-none w-[175px] md:absolute md:top-1/2 md:left-1/2 md:w-[min(22vw,345px)] md:max-w-none md:-translate-x-1/2 md:-translate-y-[54%]"
+      class="pointer-events-none w-[175px] md:hidden"
+    />
+    {/* Over the words, it holds what its petals make of the letters behind them. So it covers the
+        heading at one place and one size, both in proportion to the letters. */}
+    <img
+      src={overWords.src}
+      srcset={overWords.srcSet}
+      sizes="min(22vw, 345px)"
+      width={overWords.width}
+      height={overWords.height}
+      alt=""
+      loading="lazy"
+      class="pointer-events-none absolute top-1/2 left-1/2 hidden w-[min(22vw,345px)] max-w-none -translate-x-1/2 -translate-y-[54%] md:block"
     />
     <h2 class="text-[88px] leading-[0.92] font-medium tracking-[-0.055em] md:text-[min(13.7vw,215px)] md:leading-[1.15] md:whitespace-nowrap">
       Clear as <br class="md:hidden" />glass

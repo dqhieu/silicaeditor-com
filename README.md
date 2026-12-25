@@ -26,8 +26,8 @@ hydrated as React islands.
   `<html>` turns on dark mode: `src/layouts/Base.astro` sets it from the system or the visitor's
   choice. `Frame.astro`, `Section.astro` and `Note.astro` in `src/components/` are its layout.
 - `src/components/pixels/`: the pixel art, drawn on canvases with ordered dithering
-  (`src/lib/dither.ts`). `Scene` is the top of a page, `Horizon` its end, and `Stage` what the
-  app's windows stand on. A React island has a stage with `<canvas data-stage>`, which the script
+  (`src/lib/dither.ts`). `Scene` is the top of a page, `SandGlass` its end, on the same beach
+  (`src/lib/beach.ts`), and `Stage` what the app's windows stand on. A React island has a stage with `<canvas data-stage>`, which the script
   of `Stage.astro` draws, so that component has to be on the page too.
 - `src/assets/screenshots/`: windows of the app at 2560 × 1600, with transparent corners and
   no shadow. Each is there twice, as `-light` and `-dark`. `crops/` holds parts of them.

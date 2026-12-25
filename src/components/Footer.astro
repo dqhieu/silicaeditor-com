@@ -1,7 +1,8 @@
 ---
 import { site } from '../content/site'
 import Logo from './Logo.astro'
-import Horizon from './pixels/Horizon.astro'
+import Note from './Note.astro'
+import SandGlass from './pixels/SandGlass.astro'
 import { Icon } from './ui/icons'
 
 const columns = [
@@ -60,8 +61,9 @@ const columns = [
       }
     </nav>
   </div>
-  <div class="relative h-[250px]">
-    <Horizon />
+  <div class="relative h-[350px] sm:h-[390px]">
+    <Note side="left" top="2.5rem">Pour some<br />sand on it</Note>
+    <SandGlass />
     <a
       href={site.x}
       aria-label="Made by hieudinh_ on X"

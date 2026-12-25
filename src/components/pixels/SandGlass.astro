@@ -1,0 +1,337 @@
+---
+// The end of a page: the word Silica in glass, on the beach from the top of the page. It crumbles
+// to sand, more sand falls where the pointer is, and the heat melts it back into the glass word.
+---
+
+<canvas data-sandglass class="pixels block size-full touch-pan-y select-none" aria-hidden="true"></canvas>
+
+<script>
+  import { dunes, palettes, type Palette } from '../../lib/beach'
+  import { animate, noise, paint, pixel, random, smooth, threshold, type Grid } from '../../lib/dither'
+
+  const CELL = 3
+  const WORD = 'Silica'
+  // From white hot to almost set.
+  const HEAT = ['#fff6d8', '#ffd76a', '#ff9d3f', '#e8602c', '#a83a2c'].map(pixel)
+
+  /** How long each part lasts, in seconds. */
+  const HOLD = 11
+  const FIRST_HOLD = 2.2
+  const PILE = 3.2
+  const PILE_IN_HAND = 6
+  const MELT = 1.9
+  const COOL = 1.7
+  /** This much sand from the pointer is enough for the next word. */
+  const PLENTY = 700
+
+  type Letters = {
+    /** Which cells are letters. */
+    mask: Uint8Array
+    /** Those cells, from left to right. */
+    list: number[]
+    /** How far the edge bends what is behind it. */
+    bendX: Float32Array
+    bendY: Float32Array
+    top: number
+    bottom: number
+  }
+  type Part = 'glass' | 'pile' | 'melt'
+
+  function letters(columns: number, rows: number, baseline: number): Letters {
+    const canvas = Object.assign(document.createElement('canvas'), { width: columns, height: rows })
+    const context = canvas.getContext('2d', { willReadFrequently: true })!
+    const font = (size: number) => `${size}px "Instrument Serif"`
+    context.font = font(100)
+    const wide = context.measureText(WORD).width / 100
+    const size = Math.min((columns * 0.86) / wide, rows * 0.74)
+    context.font = font(size)
+    context.textAlign = 'center'
+    context.lineWidth = size / 60
+    context.lineJoin = 'round'
+    context.fillText(WORD, columns / 2, baseline)
+    context.strokeText(WORD, columns / 2, baseline)
+    const { data } = context.getImageData(0, 0, columns, rows)
+    const mask = new Uint8Array(columns * rows)
+    const list: number[] = []
+    let top = rows
+    let bottom = 0
+    for (let x = 0; x < columns; x++)
+      for (let y = 0; y < rows; y++) {
+        const at = y * columns + x
+        if (data[at * 4 + 3]! < 110) continue
+        mask[at] = 1
+        list.push(at)
+        top = Math.min(top, y)
+        bottom = Math.max(bottom, y)
+      }
+    // The letters are thickest in the middle, so their slope is that of the blurred mask.
+    const thick = (x: number, y: number) => {
+      let sum = 0
+      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) sum += mask[(y + j) * columns + x + i] ?? 0
+      return sum / 25
+    }
+    const bendX = new Float32Array(mask.length)
+    const bendY = new Float32Array(mask.length)
+    for (const at of list) {
+      const x = at % columns
+      const y = (at - x) / columns
+      bendX[at] = thick(x + 1, y) - thick(x - 1, y)
+      bendY[at] = thick(x, y + 1) - thick(x, y - 1)
+    }
+    return { mask, list, bendX, bendY, top, bottom }
+  }
+
+  /** The sky comes out of the page, and ends in the sea and the sand. */
+  function backdrop(grid: Grid) {
+    const { cells, columns, rows, dark } = grid
+    const p = palettes[dark ? 'dark' : 'light']
+    const horizon = Math.round(rows * 0.55)
+    for (let y = 0; y < rows; y++)
+      for (let x = 0; x < columns; x++) {
+        const at = y * columns + x
+        const t = threshold(x, y)
+        if (y >= horizon) {
+          const swell = noise(x / (9 + (y - horizon)) + 40, (y - horizon) * 0.8)
+          cells[at] = swell > 0.62 + t * 0.35 ? p.foam : swell > 0.25 + t * 0.55 ? p.wave : p.sea
+          continue
+        }
+        const down = y / horizon
+        const cloud = smooth(0.56, 0.86, noise(x / 26 + 11, y / 7)) * smooth(0.2, 0.7, down)
+        if (smooth(0, 0.62, down) * 1.02 < t) continue
+        cells[at] = cloud > threshold(x + 3, y + 5) ? p.cloud : smooth(0.1, 1, down) * 0.6 > threshold(x + 5, y + 2) ? p.haze : p.sky
+      }
+    return dunes(grid, { seed: 5.2, height: rows * 0.09, base: Math.round(rows * 0.665) })
+  }
+
+  class Sandglass {
+    readonly still: Uint32Array
+    dark: boolean
+    ground: number[]
+    readonly word: Letters
+    /** Loose sand: 0 for none, else its tone plus one. */
+    readonly sand: Uint8Array
+    /** Where each cell of the word comes from while it melts. */
+    from: number[] = []
+    part: Part = 'glass'
+    /** Seconds since the part began. */
+    age = 0
+    hold = FIRST_HOLD
+    /** How long the sand has before it melts: longer with a pointer to pour it. */
+    pile = PILE
+    poured = 0
+
+    constructor(readonly grid: Grid) {
+      const { cells, columns, rows, dark } = grid
+      this.dark = dark
+      this.still = new Uint32Array(cells.length)
+      this.ground = backdrop({ ...grid, cells: this.still })
+      this.word = letters(columns, rows, Math.round(rows * 0.665))
+      this.sand = new Uint8Array(cells.length)
+      // A little sand has already come to rest on the letters.
+      for (let i = 0; i < 90; i++) {
+        for (const x of [0.2, 0.47, 0.71]) this.pour(columns * (x + 0.02 * Math.sin(i)), 2, 1)
+        this.fall()
+      }
+      for (let i = 0; i < rows; i++) this.fall()
+      this.poured = 0
+    }
+
+    recolor(dark: boolean) {
+      this.dark = dark
+      this.still.fill(0)
+      this.ground = backdrop({ ...this.grid, cells: this.still, dark })
+    }
+
+    solid(at: number) {
+      const { columns, rows } = this.grid
+      const x = at % columns
+      const y = (at - x) / columns
+      return y >= rows || y >= this.ground[x]! || (this.part === 'glass' && this.word.mask[at] === 1)
+    }
+
+    pour(x: number, y: number, count: number, spread = 3) {
+      const { columns, rows } = this.grid
+      for (let i = 0; i < count; i++) {
+        const column = Math.round(x + (Math.random() + Math.random() - 1) * spread)
+        const at = Math.round(Math.max(0, Math.min(rows - 1, y + Math.random() * 3))) * columns + column
+        if (column < 0 || column >= columns || this.sand[at] || this.solid(at)) continue
+        this.sand[at] = 1 + Math.floor(Math.random() * 3)
+        this.poured++
+      }
+    }
+
+    /** One step down for all that is loose. */
+    fall() {
+      const { sand } = this
+      const { columns, rows } = this.grid
+      const free = (at: number) => !sand[at] && !this.solid(at)
+      for (let y = rows - 2; y >= 0; y--) {
+        const back = Math.random() < 0.5
+        for (let i = 0; i < columns; i++) {
+          const x = back ? columns - 1 - i : i
+          const at = y * columns + x
+          if (!sand[at]) continue
+          const below = at + columns
+          let to = -1
+          if (free(below)) to = below
+          else {
+            const side = Math.random() < 0.5 ? 1 : -1
+            if (x + side >= 0 && x + side < columns && free(below + side) && free(at + side)) to = below + side
+            else if (x - side >= 0 && x - side < columns && free(below - side) && free(at - side)) to = below - side
+          }
+          if (to < 0) continue
+          sand[to] = sand[at]!
+          sand[at] = 0
+        }
+      }
+    }
+
+    begin(part: Part) {
+      this.part = part
+      this.age = 0
+      this.poured = 0
+      const { sand, word } = this
+      if (part === 'pile')
+        // Glass is denser than loose sand looks, so a part of it is enough.
+        for (const at of word.list) if (Math.random() < 0.45 && !this.solid(at)) sand[at] = 1 + Math.floor(Math.random() * 3)
+      if (part === 'melt') {
+        const { columns } = this.grid
+        const loose: number[] = []
+        for (let x = 0; x < columns; x++) for (let at = x; at < sand.length; at += columns) if (sand[at]) loose.push(at)
+        // Both lists run from left to right, so the sand rises more or less where it lies.
+        this.from = word.list.map((at, i) => loose[Math.floor((i / word.list.length) * loose.length)] ?? at)
+        sand.fill(0)
+      }
+      if (part === 'glass') this.hold = HOLD
+    }
+
+    step(elapsed: number, pointer: { x: number; y: number; near: boolean }) {
+      this.age += elapsed
+      if (this.part === 'melt') {
+        if (this.age > MELT) this.begin('glass')
+        return
+      }
+      this.pile = pointer.near ? PILE_IN_HAND : PILE
+      if (pointer.near) this.pour(pointer.x, pointer.y, 7)
+      else if (this.part === 'pile') this.pour(this.grid.columns * (0.5 + 0.3 * Math.sin(this.age * 1.7)), 0, 5)
+      this.fall()
+      this.fall()
+      if (this.part === 'glass' && (this.age > this.hold || (this.age > COOL + 1.5 && this.poured > PLENTY))) this.begin('pile')
+      else if (this.part === 'pile' && this.age > this.pile) this.begin('melt')
+    }
+
+    draw(cells: Uint32Array) {
+      const p = palettes[this.dark ? 'dark' : 'light']
+      cells.set(this.still)
+      if (this.part === 'melt') return this.drawMelt(cells, p)
+      if (this.part === 'glass') this.drawGlass(cells, p)
+      this.sand.forEach((tone, at) => {
+        if (tone) cells[at] = p.grain[tone - 1]!
+      })
+      // Before it melts, the heat shows from below.
+      if (this.part === 'pile' && this.age > this.pile - 1) this.drawHeat(cells)
+    }
+
+    drawHeat(cells: Uint32Array) {
+      const { columns } = this.grid
+      const heat = Math.min(1, this.age - (this.pile - 1))
+      this.sand.forEach((tone, at) => {
+        if (!tone) return
+        const x = at % columns
+        const y = (at - x) / columns
+        const near = 1 - (this.ground[x]! - y) / 26
+        if (heat * near > threshold(x, y)) cells[at] = HEAT[heat * near > 0.5 + threshold(x + 3, y + 5) * 0.6 ? 2 : 3]!
+      })
+    }
+
+    drawMelt(cells: Uint32Array, p: Palette) {
+      const { columns, rows } = this.grid
+      this.word.list.forEach((to, i) => {
+        const from = this.from[i]!
+        const late = 0.55 * random(i % 977, 3)
+        const t = smooth(0, 1, (this.age - late) / (MELT - 0.65))
+        const [x0, x1] = [from % columns, to % columns]
+        const [y0, y1] = [Math.floor(from / columns), Math.floor(to / columns)]
+        const sway = Math.sin(t * Math.PI) * (random(i % 991, 8) - 0.5) * 12
+        const x = Math.round(x0 + (x1 - x0) * t + sway)
+        const y = Math.round(y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * 6)
+        if (x < 0 || x >= columns || y < 0 || y >= rows) return
+        const heat = Math.min(3, Math.floor((1 - t) * 2.2 + random(i % 983, 5) * 1.4))
+        cells[y * columns + x] = t === 0 && this.age < 0.2 ? p.grain[i % 3]! : HEAT[heat]!
+      })
+    }
+
+    drawGlass(cells: Uint32Array, p: Palette) {
+      const { mask, list, bendX, bendY, top, bottom } = this.word
+      const { columns, rows } = this.grid
+      const { still } = this
+      const middle = (top + bottom) / 2 + 4
+      const glint = ((this.age * 60) % 420) - 60
+      // The first word has long been cold.
+      const cooling = this.hold === FIRST_HOLD ? 1 : this.age / COOL
+      for (const at of list) {
+        const x = at % columns
+        const y = (at - x) / columns
+        const t = threshold(x, y)
+        const outside = (i: number, j: number) => !mask[(y + j) * columns + x + i]
+        if (cooling < 1) {
+          // It sets from the outside in, and from left to right.
+          const cold = cooling * 2.1 - (x / columns) * 0.7 - (y - top) / (bottom - top) / 4
+          if (cold < 0.35 + t * 0.6) {
+            const heat = Math.max(0, Math.min(4, Math.floor(cold * 4 + t * 1.6)))
+            cells[at] = outside(0, 1) || outside(1, 0) ? HEAT[Math.min(4, heat + 1)]! : HEAT[heat]!
+            continue
+          }
+        }
+        // As in the bubbles, the beach is upside down in it, and bent along the edges.
+        const sx = Math.round(x + bendX[at]! * 34)
+        const sy = Math.round(middle + (middle - y) * 1.6 + bendY[at]! * 22)
+        const behind = still[Math.max(0, Math.min(rows - 1, sy)) * columns + Math.max(0, Math.min(columns - 1, sx))]!
+        const light = bendX[at]! + bendY[at]!
+        let color = behind || p.cloud
+        if (outside(1, 0) || outside(0, 1)) color = p.ink
+        else if (outside(-1, 0) || outside(0, -1)) color = p.rim
+        else if (light > 0.1 && light * 1.7 > t) color = p.rim
+        else if (light < -0.1 && -light * 1.3 > t) color = p.shade
+        const shine = Math.abs(x + (y - top) * 0.6 - glint)
+        if (color !== p.ink && shine < 5 && 1 - shine / 6 > t) color = p.rim
+        cells[at] = color
+      }
+    }
+  }
+
+  async function start(canvas: HTMLCanvasElement) {
+    await document.fonts.load('100px "Instrument Serif"', WORD)
+    const pointer = { x: 0, y: 0, near: false }
+    let toy: Sandglass | null = null
+    let last = 0
+
+    const place = (event: PointerEvent) => {
+      const box = canvas.getBoundingClientRect()
+      pointer.x = (event.clientX - box.left) / CELL
+      pointer.y = (event.clientY - box.top) / CELL
+      pointer.near = event.clientX > box.left && event.clientX < box.right && event.clientY > box.top && event.clientY < box.bottom
+    }
+    addEventListener('pointermove', place, { passive: true })
+    addEventListener('pointerdown', place, { passive: true })
+    // A finger that is lifted, or a mouse that leaves the window, pours no more.
+    const leave = (event: PointerEvent) => {
+      if (event.type !== 'pointerup' || event.pointerType !== 'mouse') pointer.near = false
+    }
+    for (const type of ['pointerup', 'pointercancel'] as const) addEventListener(type, leave)
+    document.documentElement.addEventListener('pointerleave', leave)
+
+    animate(canvas, (time) =>
+      paint(canvas, CELL, (grid) => {
+        if (toy?.grid.columns !== grid.columns || toy.grid.rows !== grid.rows) toy = new Sandglass(grid)
+        if (toy.dark !== grid.dark) toy.recolor(grid.dark)
+        // Time stands still for who wants less motion, and while the canvas is out of sight.
+        if (time) toy.step(Math.min(0.1, Math.max(0, time - last)), pointer)
+        last = time
+        toy.draw(grid.cells)
+      }),
+    )
+  }
+
+  document.querySelectorAll<HTMLCanvasElement>('[data-sandglass]').forEach(start)
+</script>

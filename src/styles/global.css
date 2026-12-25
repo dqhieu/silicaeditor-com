@@ -1,45 +1,71 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/onest';
 @import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/caveat';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 
 /* `.dark` is set on <html> by src/layouts/Base.astro, from the visitor's choice or their system. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The design system of hieudinh.com: neutral grays, one framed column, dashed rules, and color
+   only in the pixel art, the app's own windows and what is under the pointer. */
 @theme {
   --font-sans: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --color-ink: #0b1b2f;
-  --color-slate: #526175;
-  --color-faint: #a3adbb;
-  --color-mist: #f3f5f9;
-  --color-line: #e6eaf0;
+  --font-serif: 'Instrument Serif', ui-serif, serif;
+  --font-hand: 'Caveat Variable', cursive;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The framed column. */
+  --container-frame: 60rem;
+  --color-ink: #0a0a0a;
+  --color-slate: #6b6b6b;
+  --color-faint: #a3a3a3;
+  --color-mist: #f5f5f5;
+  --color-line: #e5e5e5;
   /* The page, and what lies raised on it. */
   --color-paper: #fff;
   --color-card: #fff;
-  /* The edge of a pane of glass. */
-  --color-rim: rgb(255 255 255 / 0.7);
+  /* The bar behind a section's title. */
+  --color-bar: #fbfbfb;
+  --color-hairline: #73737326;
+  --color-weave: #00000006;
+  /* Links under the pointer, and focus rings. */
+  --color-primary: #143ee6;
   /* What fills the frosted buttons. */
   --color-glass-white: #ffffffe6;
-  --color-glass-mist: #f3f5f9e6;
-  --color-glass-clear: #ffffff66;
+  --color-glass-mist: #f4f4f5e6;
   /* The same in both modes, for what is always dark. */
-  --color-night: #0b1b2f;
+  --color-night: #0b1730;
 }
 
-/* After the design's night scenes: their sky for the page, and their clouds for what is on it. */
 .dark {
   color-scheme: dark;
-  --color-ink: #edf1fa;
-  --color-slate: #a4b1cb;
-  --color-faint: #7787a8;
-  --color-mist: #111b35;
-  --color-line: #26324f;
-  --color-paper: #070d1d;
-  --color-card: #1a2543;
-  --color-rim: rgb(255 255 255 / 0.13);
-  --color-glass-white: #263353e6;
-  --color-glass-mist: #1a2543e6;
-  --color-glass-clear: #ffffff24;
+  --color-ink: #fafafa;
+  --color-slate: #a1a1a1;
+  --color-faint: #6e6e6e;
+  --color-mist: #262626;
+  --color-line: #ffffff1a;
+  --color-paper: #0a0a0a;
+  --color-card: #171717;
+  --color-bar: #101010;
+  --color-hairline: #a1a1a11c;
+  --color-weave: #ffffff06;
+  --color-primary: #54a2ff;
+  --color-glass-white: #262626e6;
+  --color-glass-mist: #262629e6;
+}
+
+:root {
+  --key-top: #fdfdfd;
+  --key-bottom: #e9e9e9;
+  --key-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #00000014, 0 0 0 1px #0000001a, 0 1px 2px #00000029, 0 4px 8px -3px #00000029;
+}
+.dark {
+  --key-top: #363333;
+  --key-bottom: #242222;
+  --key-shadow:
+    inset 0 1px 0 #fafafa24, inset 0 -1px 0 #0a0a0a6b, 0 0 0 1px #fafafa21, 0 1px 2px #0a0a0ac7, 0 4px 8px -3px #0a0a0acc;
 }
 
 @layer base {
@@ -48,21 +74,22 @@
     overflow-x: clip;
     color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 24px;
-    /* Clear of the navigation that stays at the top. */
-    @variant md {
-      scroll-padding-top: 96px;
-    }
+    scroll-padding-top: 36px;
   }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     overflow-x: clip;
   }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
   ::selection {
     background: #cfe0fb;
     @variant dark {
-      background: #34508a;
+      background: #1f4f94;
     }
   }
   /* The gap between a control and its focus ring, which is white by default. */
@@ -76,90 +103,67 @@
   }
 }
 
-@utility h-hero {
-  font-size: clamp(3rem, 1.2rem + 7.2vw, 5.25rem);
-  font-weight: 500;
-  line-height: 0.97;
-  letter-spacing: -0.045em;
-}
-
-@utility h-section {
-  font-size: clamp(2.125rem, 1.3rem + 2.9vw, 3.375rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+/* A canvas with one pixel per cell, scaled up. */
+@utility pixels {
+  image-rendering: pixelated;
 }
 
 @utility lead {
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-slate);
 }
 
-/* A rounded band across the page. */
-@utility panel {
+/* A key of a keyboard, for buttons and shortcuts. */
+@utility key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow: var(--key-shadow);
+  color: var(--color-slate);
+}
+@utility key-press {
+  cursor: pointer;
+  transition:
+    transform 0.18s var(--ease-out-expo),
+    color 0.18s var(--ease-out-expo);
+  &:hover {
+    color: var(--color-ink);
+  }
+  &:active {
+    transform: translateY(1px) scale(0.97);
+  }
+}
+
+/* A square of a grid, woven with fine diagonals. */
+@utility cell {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 24px;
-  @variant md {
-    border-radius: 32px;
-  }
-}
-
-@utility panel-aurora {
   background:
-    radial-gradient(60% 70% at 82% 8%, #d9cdef 0%, transparent 70%),
-    radial-gradient(70% 80% at 10% 0%, #d6e6f6 0%, transparent 75%),
-    radial-gradient(60% 60% at 0% 100%, #e6e0f3 0%, transparent 70%), #e3e9f7;
-  @variant dark {
-    background:
-      radial-gradient(60% 70% at 82% 8%, #40366f 0%, transparent 70%),
-      radial-gradient(70% 80% at 10% 0%, #1b3560 0%, transparent 75%),
-      radial-gradient(60% 60% at 0% 100%, #2c2a58 0%, transparent 70%), #141f40;
+    repeating-linear-gradient(45deg, transparent 0 10px, var(--color-weave) 10px 11px),
+    repeating-linear-gradient(-45deg, transparent 0 10px, var(--color-weave) 10px 11px);
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  transition: background-color 0.22s var(--ease-out-expo);
+}
+@utility cell-hover {
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-mist) 40%, transparent);
   }
 }
 
-@utility panel-details {
+/* A scrap of dotted paper with a word on it, a little askew. */
+@utility paper-label {
+  display: inline-block;
+  rotate: -2deg;
+  padding: 0.25rem 0.625rem;
   background:
-    radial-gradient(55% 32% at 86% 8%, #dccdee 0%, transparent 75%),
-    radial-gradient(50% 30% at 0% 100%, #f6e9e2 0%, transparent 75%),
-    radial-gradient(80% 45% at 10% 0%, #d6e6f6 0%, transparent 80%),
-    radial-gradient(70% 45% at 100% 100%, #f4f8fd 0%, transparent 80%), #e2eaf7;
-  @variant dark {
-    background:
-      radial-gradient(55% 32% at 86% 8%, #40366f 0%, transparent 75%),
-      radial-gradient(50% 30% at 0% 100%, #392f55 0%, transparent 75%),
-      radial-gradient(80% 45% at 10% 0%, #1b3560 0%, transparent 80%), #111b38;
-  }
-}
-
-@utility panel-keys {
-  background:
-    radial-gradient(45% 55% at 100% 105%, #d3bfe0 0%, transparent 80%),
-    radial-gradient(35% 55% at 4% 0%, #fbfcfe 0%, transparent 80%),
-    linear-gradient(180deg, #dfe9f6 0%, #e7ebf8 100%);
-  @variant dark {
-    background:
-      radial-gradient(45% 55% at 100% 105%, #4d3d74 0%, transparent 80%),
-      radial-gradient(35% 55% at 4% 0%, #1b3560 0%, transparent 80%),
-      linear-gradient(180deg, #111c3a 0%, #16204a 100%);
-  }
-}
-
-@utility panel-night {
-  background: #0b1530;
-  color: #fff;
-}
-
-@utility glass-card-soft {
-  border: 1px solid rgb(255 255 255 / 0.75);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.52));
-  @variant dark {
-    border-color: var(--color-rim);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.04));
-  }
-  border-radius: 24px;
+    radial-gradient(color-mix(in srgb, var(--color-ink) 8%, transparent) 0.45px, transparent 0.65px) 0 0 / 3px 3px,
+    color-mix(in srgb, var(--color-mist) 70%, transparent);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1;
 }
 
 /* An app window in a screenshot: its corners are 32 px of the 2560 × 1600 file. */
@@ -169,13 +173,12 @@
   max-width: none;
   border-radius: 1.25% / 2%;
   box-shadow:
-    0 0 0 1px rgb(11 27 47 / 0.08),
-    0 30px 70px -12px rgb(11 27 47 / 0.34),
-    0 12px 28px -8px rgb(11 27 47 / 0.18);
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 18px 40px -12px rgb(0 0 0 / 0.4);
   @variant dark {
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.12),
-      0 30px 70px -12px rgb(0 0 0 / 0.6);
+      0 0 0 1px rgb(255 255 255 / 0.14),
+      0 18px 40px -12px rgb(0 0 0 / 0.7);
   }
 }
 
@@ -199,16 +202,32 @@
   }
 }
 
-@keyframes drift {
-  to {
-    transform: translateX(-50%);
+/* What comes in at the top of the page, one after the other by `--delay`. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(10px);
   }
 }
-@utility drift {
-  animation: drift 70s linear infinite;
-  &:hover {
-    animation-play-state: paused;
+@utility rise {
+  animation: rise 0.46s var(--ease-out-expo) var(--delay, 0s) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
+}
+@keyframes sticker {
+  from {
+    opacity: 0;
+    transform: translateY(0.24em) rotate(-12deg) scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(3deg) scale(1.06);
+  }
+}
+@utility sticker {
+  animation: sticker 0.3s var(--ease-out-expo) 0.31s backwards;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

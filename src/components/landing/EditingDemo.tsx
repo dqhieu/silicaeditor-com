@@ -13,16 +13,18 @@ export function EditingDemo({ views }: { views: EditingView[] }) {
   return (
     <>
       <InkTabs label="Editing features" options={views.map((v) => ({ value: v.id, label: v.name }))} value={id} onChange={setId} />
-      <div className="panel panel-details mt-8 h-[480px] md:h-[640px] lg:h-[760px]">
-        <div className="flex min-h-[116px] flex-col items-center justify-center gap-3 px-6 pt-6 text-center md:min-h-[104px] md:flex-row md:gap-5">
-          <p className="max-w-[460px] text-[15px] leading-snug text-balance text-ink/80">{view.text}</p>
-          {view.keys && <Keys keys={view.keys} />}
-        </div>
+      <div className="flex min-h-[72px] items-center justify-between gap-5 px-4 pb-5 sm:min-h-[60px] sm:px-6">
+        <p className="lead max-w-[640px] text-pretty">{view.text}</p>
+        {view.keys && <Keys keys={view.keys} />}
+      </div>
+      <div className="relative isolate overflow-hidden border-t border-b border-line px-4 py-6 sm:px-6 sm:py-10">
+        {/* Drawn by src/components/pixels/Stage.astro. */}
+        <canvas data-stage="dusk" className="pixels absolute inset-0 -z-10 size-full" aria-hidden />
         <SwapShots
           shots={view.shot}
           alt={view.alt}
-          sizes="(min-width: 1024px) 1080px, (min-width: 768px) 900px, 760px"
-          className="ml-5 w-[760px] md:ml-12 md:w-[900px] lg:mx-auto lg:w-[min(1080px,calc(100%-128px))]"
+          sizes="(min-width: 960px) 912px, (min-width: 640px) 95vw, 640px"
+          className="w-full max-sm:w-[640px]"
         />
       </div>
     </>

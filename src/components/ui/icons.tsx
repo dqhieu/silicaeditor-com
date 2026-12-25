@@ -1,7 +1,6 @@
 import {
-  ArrowRight02Icon,
+  ArrowUpRight01Icon,
   Copy01Icon,
-  GitBranchIcon,
   Moon02Icon,
   RssIcon,
   SquareLock02Icon,
@@ -11,19 +10,18 @@ import {
 import { HugeiconsIcon } from '@hugeicons/react'
 
 const strokes = {
-  arrow: ArrowRight02Icon,
   copy: Copy01Icon,
-  branch: GitBranchIcon,
   feed: RssIcon,
   lock: SquareLock02Icon,
   moon: Moon02Icon,
+  out: ArrowUpRight01Icon,
   sun: Sun03Icon,
   tick: Tick02Icon,
 }
 
 export type IconName = keyof typeof strokes | 'apple' | 'download' | 'x'
 
-export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+export function Icon({ name, size = 18, className }: { name: IconName; size?: number; className?: string }) {
   if (name === 'apple')
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -42,5 +40,5 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
         <path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" />
       </svg>
     )
-  return <HugeiconsIcon icon={strokes[name]} size={size} strokeWidth={1.8} aria-hidden />
+  return <HugeiconsIcon icon={strokes[name]} size={size} strokeWidth={1.8} className={className} aria-hidden />
 }

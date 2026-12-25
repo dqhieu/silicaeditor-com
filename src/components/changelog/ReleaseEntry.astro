@@ -18,22 +18,22 @@ const groups = (
 const kinds = groups.length ? groups.map(([kind]) => kind).join(' ') : 'new'
 ---
 
-<article id={`v${version}`} data-release={version} data-kinds={kinds} class:list={['scroll-mt-8 border-line py-14 md:py-20', !latest && 'border-t']}>
+<article id={`v${version}`} data-release={version} data-kinds={kinds} class:list={['scroll-mt-4 border-dashed border-line py-10', !latest && 'border-t']}>
   <p class="flex items-center gap-2.5 text-sm text-slate">
-    <span class:list={['rounded-lg px-2.5 py-1 font-mono text-[13px]', latest ? 'bg-ink text-paper' : 'bg-mist text-ink']}>{version}</span>
+    <span class:list={['rounded-sm px-2 py-1 font-mono text-xs', latest ? 'bg-ink text-paper' : 'bg-mist text-ink']}>{version}</span>
     <time datetime={release.date}>{date}</time>
     {latest && <span class="rounded-full bg-[#e9f7ee] px-2.5 py-0.5 text-xs font-medium text-[#24733f] dark:bg-[#143c2e] dark:text-[#9be0b4]">Latest</span>}
     {visual === 'first' && <span class="rounded-full bg-mist px-2.5 py-0.5 text-xs">First release</span>}
   </p>
   {
     title && (
-      <h2 class:list={['mt-5 font-medium tracking-[-0.04em] text-balance', summary ? 'text-[34px] leading-tight md:text-[44px]' : 'text-[28px] leading-tight md:text-[34px]']}>
+      <h2 class:list={['mt-4 font-semibold tracking-tight text-balance', summary ? 'text-2xl sm:text-[28px]' : 'text-xl sm:text-2xl']}>
         {title}
       </h2>
     )
   }
   {!title && visual !== 'first' && <h2 class="sr-only">Version {version}</h2>}
-  {summary && <p class="lead mt-4 max-w-[620px]">{summary}</p>}
+  {summary && <p class="lead mt-2 max-w-[620px]">{summary}</p>}
   {visual && <Visual name={visual} />}
   {
     groups.map(([kind, label, colors]) => (
@@ -41,10 +41,10 @@ const kinds = groups.length ? groups.map(([kind]) => kind).join(' ') : 'new'
         <h3>
           <span class:list={['inline-block rounded-full px-2.5 py-1 text-xs font-medium', colors]}>{label}</span>
         </h3>
-        <ul class="space-y-3 text-[15px] leading-relaxed text-ink/90">
+        <ul class="space-y-3 text-sm leading-relaxed">
           {changes[kind]!.map((change) => (
             <li>
-              {change.split('`').map((part, index) => (index % 2 ? <code class="rounded-md bg-mist px-1.5 py-0.5 font-mono text-[13px]">{part}</code> : part))}
+              {change.split('`').map((part, index) => (index % 2 ? <code class="rounded-sm bg-mist px-1 py-0.5 font-mono text-[0.92em]">{part}</code> : part))}
             </li>
           ))}
         </ul>

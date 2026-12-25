@@ -1,8 +1,7 @@
 ---
 import { themes } from '../../content/themes'
 import { shot } from '../../lib/shots'
-import Pill from '../ui/Pill.astro'
-import Heading from './Heading.astro'
+import Section from '../Section.astro'
 import { ThemesDemo } from './ThemesDemo'
 
 const views = await Promise.all(
@@ -15,18 +14,11 @@ const views = await Promise.all(
 )
 ---
 
-<section id="themes">
-  <Heading
-    title="Liquid Glass, in nine themes"
-    lead="On macOS 26, your code, tabs and terminal sit on Liquid Glass. Want it plain? Turn the glass off. Every theme comes in light and dark."
-  >
-    <Pill>
-      <span
-        slot="icon"
-        class="size-5 rounded-full bg-[conic-gradient(from_200deg,#f0a35e,#e98fb0,#9c8df0,#6fb4f2,#8fd6b0,#f0a35e)]"
-      ></span>
-      Themes
-    </Pill>
-  </Heading>
-  <div class="mt-10"><ThemesDemo themes={views} start="tokyo-night" client:visible /></div>
-</section>
+<Section
+  id="themes"
+  title="Liquid Glass, in nine themes"
+  label="Themes"
+  lead="On macOS 26, your code, tabs and terminal sit on Liquid Glass. Want it plain? Turn the glass off. Every theme comes in light and dark."
+>
+  <ThemesDemo themes={views} start="tokyo-night" client:visible />
+</Section>

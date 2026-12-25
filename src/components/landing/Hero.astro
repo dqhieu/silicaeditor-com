@@ -1,74 +1,61 @@
 ---
+import type { ImageMetadata } from 'astro'
 import { releases } from '../../content/changelog'
 import { site } from '../../content/site'
 import { stars } from '../../lib/stars'
-import { art } from '../../lib/shots'
-import Header from '../Header.astro'
+import Masthead from '../Masthead.astro'
+import Note from '../Note.astro'
+import Stage from '../pixels/Stage.astro'
 import Screenshot from '../Screenshot.astro'
+import { Icon } from '../ui/icons'
 import { LinkButton } from '../ui/LinkButton'
 
-const sky = await art('sky')
-const night = await art('night')
 const count = await stars()
 // The newest release with a title: patch releases have none.
 const news = releases.find((release) => release.title)!
+const logos = import.meta.glob<{ default: ImageMetadata }>('../../assets/languages/{swift,typescript,python}.svg', { eager: true })
+const stickers = [
+  ['swift', '-rotate-6'],
+  ['typescript', ''],
+  ['python', 'rotate-6'],
+] as const
 ---
 
-<section class="@container">
-  <div class="panel flex flex-col bg-[linear-gradient(180deg,#bcd7e6_0%,#d5e6ee_45%,#fff_85%)] dark:bg-[linear-gradient(180deg,#0d1938_0%,#1c2a55_45%,var(--color-paper)_85%)] xl:h-[84.4cqw]">
-    <Header />
-
-    <div class="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pt-14 text-center shrink-0 md:pt-16 xl:h-[calc(43cqw-64px)] xl:pt-[3.8cqw]">
-      <a
-        href="/changelog/"
-        class="inline-flex items-center gap-2.5 rounded-full border border-rim bg-white/40 dark:bg-white/10 p-1 pr-3.5 text-[13px] backdrop-blur-sm transition-colors hover:bg-white/60 dark:hover:bg-white/15"
-      >
-        <span class="rounded-full bg-card px-3 py-1 font-medium whitespace-nowrap">New in {news.version.replace(/\.0$/, '')}</span>
+<section id="overview" class="relative">
+  <Note side="right" top="5.5rem">Go on,<br />pop the bubble</Note>
+  <Masthead page="landing" />
+  <div class="px-4 pt-7 pb-8 sm:px-6 sm:pt-9">
+    <h1 class="rise max-w-[760px] text-[clamp(2rem,1.2rem+3.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance [--delay:120ms]">
+      The fast, native{' '}
+      <span class="sticker inline-flex gap-[0.08em] align-[-0.02em]" aria-hidden="true">
+        {
+          stickers.map(([id, turn]) => (
+            <span class:list={['grid size-[0.86em] place-items-center rounded-[0.2em] bg-white shadow-[0_0_0_1px_#0000001a,0_2px_5px_-1px_#00000033]', turn]}>
+              <img src={logos[`../../assets/languages/${id}.svg`]!.default.src} alt="" width="32" height="32" class="size-[0.56em] object-contain" />
+            </span>
+          ))
+        }
+      </span>{' '}
+      code editor for Mac
+    </h1>
+    <p class="rise lead mt-4 max-w-[560px] text-base! [--delay:200ms]">Open source, made of Liquid Glass, and built in SwiftUI and AppKit.</p>
+    <div class="rise mt-6 flex flex-wrap items-center gap-3 [--delay:280ms]">
+      <LinkButton href={site.download} look="ink" size="md" icon="apple" iconPosition="start" client:load>Download for Mac</LinkButton>
+      <LinkButton href={site.repo} look="mist" size="md" count={count} client:load>Star on GitHub</LinkButton>
+      <a href="/changelog/" class="group flex items-center gap-2 py-2 text-[13px] text-slate transition-colors hover:text-ink sm:ml-auto">
+        <span class="font-mono text-xs">New in {news.version.replace(/\.0$/, '')}</span>
         {news.title}
+        <Icon name="out" size={14} />
       </a>
-      <h1 class="h-hero mt-7 text-balance">The fast, native <br class="max-md:hidden" />code editor for Mac</h1>
-      <p class="lead mt-6 max-w-[510px] text-balance text-ink/75">
-        Open source, made of Liquid Glass, and built in SwiftUI and AppKit.
-      </p>
-      <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-        <LinkButton href={site.download} look="ink" icon="apple" iconPosition="start" client:load>Download for Mac</LinkButton>
-        <LinkButton href={site.repo} look="glass" count={count} client:load>Star on GitHub</LinkButton>
-      </div>
-    </div>
-
-    {/* The sky hangs from the window: its horizon and the glass keep their place behind it, by day and by night. */}
-    <div class="relative mt-14 h-[430px] md:h-[440px] lg:h-[480px] xl:mt-0 xl:h-auto xl:min-h-0 xl:flex-1">
-      <img
-        src={sky.src}
-        srcset={sky.srcSet}
-        sizes="(min-width: 1280px) 100vw, 1375px"
-        width={sky.width}
-        height={sky.height}
-        alt=""
-        loading="lazy"
-        class="absolute top-0 -right-[230px] -z-10 w-[1375px] max-w-none max-xl:[mask-image:linear-gradient(180deg,transparent,#000_25%)] -translate-y-[49%] md:-right-[200px] lg:-right-[120px] xl:right-0 xl:w-full xl:-translate-y-[51.6%] dark:hidden"
-      />
-      <img
-        src={night.src}
-        srcset={night.srcSet}
-        sizes="(min-width: 1280px) 125vw, (min-width: 768px) 1375px, 900px"
-        width={night.width}
-        height={night.height}
-        alt=""
-        loading="lazy"
-        fetchpriority="high"
-        class="absolute top-0 -right-[165px] -z-10 hidden w-[900px] max-w-none -translate-y-[45%] [mask-image:linear-gradient(180deg,transparent,#000_30%,#000_70%,transparent)] md:-right-[266px] md:w-[1375px] md:-translate-y-[53%] xl:-right-[19%] xl:w-[125%] dark:block"
-      />
-      <div class="ml-5 w-[780px] rounded-[18px] border border-white/60 bg-white/35 dark:border-white/15 dark:bg-white/10 p-1.5 shadow-[0_30px_80px_-10px_rgb(11_27_47/0.35)] md:ml-12 md:w-[920px] md:rounded-[24px] md:p-2 lg:mx-auto lg:w-[86%] xl:w-[74cqw]">
-        <Screenshot
-          name="hero"
-          alt="A Swift project open in Silica: the file tree on the left, tabs across the top and highlighted code"
-          sizes="(min-width: 1280px) 74vw, (min-width: 768px) 920px, 780px"
-          class="w-full shadow-none!"
-          eager
-        />
-      </div>
-      <div class="absolute inset-x-0 bottom-0 h-52 bg-linear-to-b from-paper/0 to-paper to-90%"></div>
     </div>
   </div>
+  <Stage class="border-t border-line px-4 pt-6 pb-8 sm:px-6 sm:pt-10 sm:pb-12">
+    <Screenshot
+      name="hero"
+      alt="A Swift project open in Silica: the file tree on the left, tabs across the top and highlighted code"
+      sizes="(min-width: 960px) 912px, (min-width: 640px) 95vw, 640px"
+      class="w-full max-sm:w-[640px]"
+      eager
+    />
+  </Stage>
 </section>

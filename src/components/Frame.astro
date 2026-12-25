@@ -1,0 +1,63 @@
+---
+// The page: one framed column, with dotted gutters beside it and a dithered fade at its foot.
+import Footer from './Footer.astro'
+import Toolbar from './Toolbar.astro'
+---
+
+<div class="gutters" aria-hidden="true"><div></div><div></div></div>
+<Toolbar />
+<div class="relative mx-auto w-full max-w-frame border-line min-[60rem]:border-x">
+  <slot />
+  <Footer />
+</div>
+<div class="foot" aria-hidden="true"></div>
+
+<style>
+  @reference '../styles/global.css';
+
+  .gutters {
+    position: fixed;
+    inset-block: 0;
+    left: 50%;
+    z-index: -1;
+    display: none;
+    width: 84rem;
+    translate: -50%;
+    mask-image: linear-gradient(transparent, #000 6rem calc(100% - 6rem), transparent);
+    @variant xl {
+      display: block;
+    }
+  }
+  .gutters div {
+    position: absolute;
+    inset-block: 0;
+    width: 12rem;
+    background: radial-gradient(color-mix(in srgb, var(--color-slate) 24%, transparent) 1px, transparent 1px) 0 0 / 14px 14px;
+  }
+  .gutters div:first-child {
+    left: 0;
+    mask-image: linear-gradient(270deg, #000, transparent 78%);
+  }
+  .gutters div:last-child {
+    right: 0;
+    mask-image: linear-gradient(90deg, #000, transparent 78%);
+  }
+  .foot {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    max-width: var(--container-frame);
+    height: 4rem;
+    margin-inline: auto;
+    pointer-events: none;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--color-paper) 72%, transparent) 55%, var(--color-paper));
+  }
+  .foot::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2.5rem;
+    background: repeating-conic-gradient(var(--color-mist) 0% 25%, transparent 0% 50%) 0 0 / 8px 8px;
+    mask-image: linear-gradient(transparent, #000);
+  }
+</style>

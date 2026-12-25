@@ -1,0 +1,14 @@
+---
+// The keys at the top right, which stay there while the page scrolls. They take no room of their own.
+// A phone has no use for the app, and no room to spare.
+import { site } from '../content/site'
+import { Icon } from './ui/icons'
+import { ThemeToggle } from './ui/ThemeToggle'
+---
+
+<div class="pointer-events-none sticky top-3 z-40 mx-auto -mb-11 flex h-11 w-full max-w-frame items-center justify-end gap-2.5 px-4 sm:top-4 sm:px-6">
+  <a href={site.download} class="key key-press pointer-events-auto h-[29px] gap-1.5 px-2.5 text-xs font-medium max-sm:hidden">
+    <Icon name="download" size={14} />Get Silica
+  </a>
+  <ThemeToggle client:load />
+</div>

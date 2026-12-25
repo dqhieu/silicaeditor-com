@@ -1,0 +1,44 @@
+---
+// The parts of the page as lines at the left edge of the window. The one you are in is the longest.
+type Props = { parts: readonly (readonly [id: string, name: string])[] }
+const { parts } = Astro.props
+---
+
+<nav data-rail aria-label="Sections" class="fixed top-1/2 left-0 z-30 hidden -translate-y-1/2 flex-col gap-2 min-[1200px]:flex">
+  {
+    parts.map(([id, name]) => (
+      <a href={`#${id}`} aria-label={name} class="group relative -my-1.5 flex w-14 items-center py-1.5">
+        <span
+          style="width:28px"
+          class="block h-0.5 rounded-full bg-slate/40 transition-[width,background-color] duration-200 ease-out-expo group-hover:bg-slate group-aria-[current]:bg-ink"
+        />
+        <em class="pointer-events-none absolute left-[76px] -translate-x-1 rounded-md bg-ink px-3 py-1.5 text-xs whitespace-nowrap text-paper not-italic opacity-0 transition duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+          {name}
+        </em>
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-rail] a')]
+  const parts = links.map((link) => document.getElementById(link.hash.slice(1))!)
+  const widths = [56, 44, 36]
+  let request = 0
+
+  function update() {
+    request = 0
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+    const passed = parts.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight * 0.4)
+    const current = atEnd ? parts.length - 1 : Math.max(0, passed)
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+      link.querySelector('span')!.style.width = `${widths[Math.abs(index - current)] ?? 28}px`
+    })
+  }
+  const later = () => (request ||= requestAnimationFrame(update))
+  addEventListener('scroll', later, { passive: true })
+  addEventListener('resize', later)
+  update()
+</script>

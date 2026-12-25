@@ -1,5 +1,5 @@
 ---
-import Footer from '../components/Footer.astro'
+import Frame from '../components/Frame.astro'
 import Details from '../components/landing/Details.astro'
 import Download from '../components/landing/Download.astro'
 import Editing from '../components/landing/Editing.astro'
@@ -9,32 +9,41 @@ import Keyboard from '../components/landing/Keyboard.astro'
 import Languages from '../components/landing/Languages.astro'
 import Native from '../components/landing/Native.astro'
 import Previews from '../components/landing/Previews.astro'
+import Rail from '../components/landing/Rail.astro'
 import Terminal from '../components/landing/Terminal.astro'
 import Themes from '../components/landing/Themes.astro'
-import Why from '../components/landing/Why.astro'
-import Nav from '../components/Nav.astro'
 import Base from '../layouts/Base.astro'
+
+const parts = [
+  ['overview', 'Overview'],
+  ['features', 'Why Silica'],
+  ['languages', 'Languages'],
+  ['git', 'Source control'],
+  ['editing', 'Editing'],
+  ['terminal', 'Terminal'],
+  ['shortcuts', 'Keyboard'],
+  ['themes', 'Themes'],
+  ['previews', 'Previews'],
+  ['details', 'On your Mac'],
+  ['download', 'Download'],
+] as const
 ---
 
 <Base>
-  <div class="mx-auto max-w-[1632px] p-2 md:p-4">
-    <Nav page="landing" />
-    <main>
+  <Rail parts={parts} />
+  <Frame>
+    <main class="flex flex-col gap-6">
       <Hero />
+      <Native />
       <Languages />
-      <Why />
-      <div class="space-y-24 md:space-y-32 lg:space-y-44">
-        <Native />
-        <Git />
-        <Editing />
-        <Terminal />
-        <Keyboard />
-        <Themes />
-        <Previews />
-        <Details />
-        <Download />
-      </div>
+      <Git />
+      <Editing />
+      <Terminal />
+      <Keyboard />
+      <Themes />
+      <Previews />
+      <Details />
+      <Download />
     </main>
-    <div class="mt-28 md:mt-36"><Footer /></div>
-  </div>
+  </Frame>
 </Base>

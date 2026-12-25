@@ -1,0 +1,24 @@
+---
+// A part of the page: a dashed rule, a bar with its title, and what follows. `label` stands at
+// the end of the bar; with `keys`, it is the shortcut that opens what the section is about.
+import { Keys } from './ui/Keys'
+
+type Props = { id: string; title: string; label?: string; keys?: string[]; lead?: string }
+const { id, title, label, keys, lead } = Astro.props
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="relative border-t border-dashed border-line pt-6">
+  <div class="flex min-h-[45px] items-center justify-between gap-4 border-y border-dashed border-line bg-bar px-4 py-2 sm:px-6">
+    <h2 id={`${id}-title`} class="text-lg leading-6 font-semibold tracking-tight text-balance sm:text-xl sm:leading-7">{title}</h2>
+    {
+      (label || keys) && (
+        <p class="flex shrink-0 items-center gap-2.5 font-mono text-xs text-slate max-sm:hidden">
+          {label}
+          {keys && <Keys keys={keys} />}
+        </p>
+      )
+    }
+  </div>
+  {lead && <p class="lead max-w-[640px] px-4 pt-4 pb-5 text-pretty sm:px-6">{lead}</p>}
+  <slot />
+</section>

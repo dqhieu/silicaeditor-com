@@ -4,7 +4,7 @@ import { GlassButton, GlassLayer } from '@/components/liquid-glass'
 import { Icon, type IconName } from './icons'
 
 // All but the ink look are frosted glass with this color in it, which is another in dark mode.
-const fills = { white: 'var(--color-glass-white)', mist: 'var(--color-glass-mist)', glass: 'var(--color-glass-clear)' }
+const fills = { white: 'var(--color-glass-white)', mist: 'var(--color-glass-mist)' }
 
 type Props = {
   href: string
@@ -18,7 +18,7 @@ type Props = {
 }
 
 /** A link drawn as a glass button. */
-export function LinkButton({ href, children, look = 'glass', size = 'lg', icon, iconPosition = 'end', count }: Props) {
+export function LinkButton({ href, children, look = 'mist', size = 'lg', icon, iconPosition = 'end', count }: Props) {
   if (look === 'ink')
     return (
       <GlassButton

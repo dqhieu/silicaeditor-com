@@ -48,8 +48,8 @@ export function ReleaseNav({ versions }: Props) {
   }, [show])
 
   return (
-    <div className="lg:sticky lg:top-8">
-      <h2 className="text-[11px] tracking-[0.08em] text-slate uppercase max-lg:sr-only">Versions</h2>
+    <div className="lg:sticky lg:top-6">
+      <h2 className="max-lg:sr-only"><span className="paper-label">Versions</span></h2>
       <nav aria-label="Versions" className="scroll-row -mx-2 px-2 lg:mt-4">
         <ul className="flex gap-1.5 lg:flex-col lg:gap-0.5">
           {versions.map(({ version, day }) => (
@@ -57,7 +57,7 @@ export function ReleaseNav({ versions }: Props) {
               <a
                 href={`#v${version}`}
                 aria-current={version === active ? 'true' : undefined}
-                className={`flex items-center justify-between gap-3 rounded-full px-3.5 py-2 font-mono text-[13px] transition-colors lg:rounded-xl ${
+                className={`flex items-center justify-between gap-3 rounded-full px-3 py-1.5 font-mono text-[13px] transition-colors lg:rounded-md ${
                   version === active ? 'bg-ink text-paper' : 'text-ink max-lg:bg-mist hover:bg-mist'
                 }`}
               >
@@ -68,11 +68,11 @@ export function ReleaseNav({ versions }: Props) {
           ))}
         </ul>
       </nav>
-      <h2 className="mt-8 text-[11px] tracking-[0.08em] text-slate uppercase max-lg:sr-only">Show</h2>
+      <h2 className="mt-7 max-lg:sr-only"><span className="paper-label">Show</span></h2>
       <GlassTabs
         aria-label="Show changes that are"
         size="sm"
-        className="mt-4 bg-mist!"
+        className="mt-4 bg-mist! [&_[role=radio]]:px-2!"
         options={filters}
         value={show}
         onValueChange={setShow}

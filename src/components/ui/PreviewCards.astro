@@ -1,101 +1,93 @@
 ---
-// Cards for the kinds of files the app opens besides code, as items of a list.
-import { art, crop } from '../../lib/shots'
+// Cells for the kinds of files the app opens besides code, as items of a list.
+import { crop } from '../../lib/shots'
+import Horizon from '../pixels/Horizon.astro'
 import { Icon } from './icons'
 
 type Card = 'html' | 'csv' | 'pdf' | 'video'
-type Props = { cards?: Card[]; class?: string }
-const { cards = ['html', 'csv', 'pdf', 'video'], class: className } = Astro.props
+type Props = { cards?: Card[] }
+const { cards = ['html', 'csv', 'pdf', 'video'] } = Astro.props
 
-const night = await art('night')
 const html = await crop('html')
 const csv = [
   { ...(await crop('csv-light')), show: 'dark:hidden' },
   { ...(await crop('csv-dark')), show: 'hidden dark:block' },
 ]
-const card = [
-  'relative isolate flex h-[400px] w-[300px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[28px] p-5 md:w-[320px] lg:w-auto',
-  className,
+const all: { id: Card; kind: string; title: string }[] = [
+  { id: 'html', kind: '.html', title: 'Pages render like a browser, unsaved edits included' },
+  { id: 'csv', kind: '.csv .tsv', title: 'Data reads as a table, not a run of commas' },
+  { id: 'pdf', kind: '.pdf', title: 'Specs and papers beside your code, locked ones too' },
+  { id: 'video', kind: '.mp4 .mov .gif .webp', title: 'Video and animations play, and each tab keeps its place' },
 ]
-const picture = 'absolute top-5 left-5 max-w-none rounded-2xl shadow-[0_16px_36px_-14px_rgb(11_27_47/0.3)]'
-const kind = 'font-mono text-[13px] text-slate'
-const title = 'mt-1.5 text-lg leading-snug font-medium tracking-[-0.02em]'
+const picture = 'max-w-none rounded-md shadow-[0_0_0_1px_var(--color-line),0_14px_30px_-14px_rgb(0_0_0/0.35)]'
 ---
 
 {
-  cards.includes('html') && (
-    <li class:list={[...card, 'bg-[linear-gradient(180deg,#d6e6f6,#e9e6f7)] dark:bg-[linear-gradient(180deg,#1b3560,#2c2a58)]']}>
-      <img
-        class:list={[picture, 'w-[calc(100%-40px)]']}
-        src={html.src}
-        srcset={html.srcSet}
-        sizes="300px"
-        width={html.width}
-        height={html.height}
-        alt="A web page about tides, rendered in Silica"
-        loading="lazy"
-      />
-      <p class={kind}>.html</p>
-      <h3 class={title}>Pages render like a browser, unsaved edits included</h3>
-    </li>
-  )
-}
-{
-  cards.includes('csv') && (
-    <li class:list={[...card, 'bg-mist']}>
-      {csv.map((image) => (
-        <img
-          class:list={[picture, 'w-[430px]', image.show]}
-          src={image.src}
-          srcset={image.srcSet}
-          sizes="430px"
-          width={image.width}
-          height={image.height}
-          alt="A CSV file of tide stations, shown as a table in Silica"
-          loading="lazy"
-        />
-      ))}
-      <p class={kind}>.csv .tsv</p>
-      <h3 class={title}>Data reads as a table, not a run of commas</h3>
-    </li>
-  )
-}
-{
-  cards.includes('pdf') && (
-    <li class:list={[...card, 'bg-mist']}>
-      <div class="absolute top-7 left-1/2 h-[190px] w-[140px] -translate-x-1/2" aria-hidden="true">
-        <div class="absolute inset-0 -rotate-6 rounded-lg bg-white shadow-md"></div>
-        <div class="absolute inset-0 flex flex-col gap-2 rounded-lg bg-white p-4 shadow-[0_16px_36px_-14px_rgb(11_27_47/0.35)]">
-          <span class="h-1.5 w-2/3 rounded-full bg-night"></span>
-          <span class="mt-1 h-1 rounded-full bg-[#e6eaf0]"></span>
-          <span class="h-1 rounded-full bg-[#e6eaf0]"></span>
-          <span class="h-1 w-3/4 rounded-full bg-[#e6eaf0]"></span>
-          <span class="mt-1 h-12 rounded-md bg-[linear-gradient(135deg,#d6e6f6,#e4dcf4)]"></span>
-          <span class="mt-1 h-1 rounded-full bg-[#e6eaf0]"></span>
-          <span class="h-1 w-5/6 rounded-full bg-[#e6eaf0]"></span>
+  all
+    .filter(({ id }) => cards.includes(id))
+    .map(({ id, kind, title }) => (
+      <li class="cell flex min-w-0 flex-col">
+        <div class="relative h-[230px] overflow-hidden px-4 pt-4 sm:px-6 sm:pt-6">
+          {id === 'html' && (
+            <img
+              class:list={[picture, 'w-full']}
+              src={html.src}
+              srcset={html.srcSet}
+              sizes="430px"
+              width={html.width}
+              height={html.height}
+              alt="A web page about tides, rendered in Silica"
+              loading="lazy"
+            />
+          )}
+          {id === 'csv' &&
+            csv.map((image) => (
+              <img
+                class:list={[picture, 'w-[480px]', image.show]}
+                src={image.src}
+                srcset={image.srcSet}
+                sizes="480px"
+                width={image.width}
+                height={image.height}
+                alt="A CSV file of tide stations, shown as a table in Silica"
+                loading="lazy"
+              />
+            ))}
+          {id === 'pdf' && (
+            <div class="relative mx-auto h-[190px] w-[140px]" aria-hidden="true">
+              <div class="absolute inset-0 -rotate-6 rounded-sm bg-white shadow-[0_0_0_1px_#0000001a]" />
+              <div class="absolute inset-0 flex flex-col gap-2 rounded-sm bg-white p-4 shadow-[0_0_0_1px_#0000001a,0_14px_30px_-14px_rgb(0_0_0/0.35)]">
+                <span class="h-1.5 w-2/3 bg-[#0a0a0a]" />
+                <span class="mt-1 h-1 bg-[#e5e5e5]" />
+                <span class="h-1 bg-[#e5e5e5]" />
+                <span class="h-1 w-3/4 bg-[#e5e5e5]" />
+                <span class="mt-1 h-12 bg-[repeating-conic-gradient(#5aa2f2_0%_25%,#d3e6fb_0%_50%)] bg-size-[6px_6px]" />
+                <span class="mt-1 h-1 bg-[#e5e5e5]" />
+                <span class="h-1 w-5/6 bg-[#e5e5e5]" />
+              </div>
+              <span class="key absolute -right-7 bottom-5 h-7 gap-1.5 px-2.5 text-xs">
+                <Icon name="lock" size={13} />
+                Password
+              </span>
+            </div>
+          )}
+          {id === 'video' && (
+            <div class="relative h-[190px] overflow-hidden rounded-md bg-paper shadow-[0_0_0_1px_var(--color-line)]" aria-hidden="true">
+              <Horizon />
+              <div class="absolute inset-x-3 bottom-3 flex h-8 items-center gap-2.5 rounded-md bg-black/65 px-3 text-white backdrop-blur-sm">
+                <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor">
+                  <path d="M0 0l9 5-9 5z" />
+                </svg>
+                <span class="h-0.5 flex-1 rounded-full bg-[linear-gradient(90deg,#fff_42%,rgb(255_255_255/0.35)_42%)]" />
+                <span class="font-mono text-[11px]">0:18</span>
+              </div>
+            </div>
+          )}
         </div>
-        <span class="absolute -right-5 bottom-5 inline-flex items-center gap-1.5 rounded-lg bg-night px-2.5 py-1.5 text-xs text-white shadow-lg">
-          <Icon name="lock" size={13} />Password
-        </span>
-      </div>
-      <p class={kind}>.pdf</p>
-      <h3 class={title}>Specs and papers beside your code, locked ones too</h3>
-    </li>
-  )
-}
-{
-  cards.includes('video') && (
-    <li class:list={[...card, 'text-white']}>
-      <img src={night.src} srcset={night.srcSet} sizes="800px" alt="" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover object-[78%_100%]" />
-      <div class="absolute inset-x-5 top-5 h-[218px] rounded-2xl border border-white/25" aria-hidden="true">
-        <div class="absolute inset-x-3 bottom-3 flex h-8 items-center gap-2.5 rounded-lg bg-black/40 px-3 backdrop-blur-sm">
-          <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor"><path d="M0 0l9 5-9 5z"></path></svg>
-          <span class="h-0.5 flex-1 rounded-full bg-[linear-gradient(90deg,#fff_42%,rgb(255_255_255/0.35)_42%)]"></span>
-          <span class="font-mono text-[11px]">0:18</span>
+        <div class="relative border-t border-dashed border-line bg-paper px-4 py-4 sm:px-6">
+          <p class="font-mono text-xs text-slate">{kind}</p>
+          <h3 class="mt-1 text-sm leading-snug font-medium tracking-tight">{title}</h3>
         </div>
-      </div>
-      <p class="font-mono text-[13px] text-white/75">.mp4 .mov .gif .webp</p>
-      <h3 class={title}>Video and animations play, and each tab keeps its place</h3>
-    </li>
-  )
+      </li>
+    ))
 }

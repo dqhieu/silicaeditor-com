@@ -12,7 +12,7 @@ export function CopyCommand({ command }: { command: string }) {
     setTimeout(() => setCopied(false), 1600)
   }
   return (
-    <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-card py-1.5 pr-1.5 pl-4 shadow-[0_6px_20px_-8px_rgb(11_27_47/0.18)]">
+    <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-card py-1.5 pr-1.5 pl-4">
       <code className="scroll-row font-mono text-[13px] whitespace-nowrap max-sm:text-[11.5px]">
         <span className="text-faint select-none">$ </span>
         {command}

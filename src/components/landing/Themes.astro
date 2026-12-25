@@ -1,0 +1,29 @@
+---
+import { themes } from '../../content/themes'
+import { shot } from '../../lib/shots'
+import Pill from '../ui/Pill.astro'
+import Heading from './Heading.astro'
+import { ThemesDemo } from './ThemesDemo'
+
+const views = await Promise.all(
+  themes.map(async ({ id, name }) => ({
+    id,
+    name,
+    light: await shot(`theme-${id}`, 'light'),
+    dark: await shot(`theme-${id}`, 'dark'),
+  })),
+)
+---
+
+<section id="themes">
+  <Heading title="Nine themes, each in light and dark">
+    <Pill>
+      <span
+        slot="icon"
+        class="size-5 rounded-full bg-[conic-gradient(from_200deg,#f0a35e,#e98fb0,#9c8df0,#6fb4f2,#8fd6b0,#f0a35e)]"
+      ></span>
+      Themes
+    </Pill>
+  </Heading>
+  <div class="mt-10"><ThemesDemo themes={views} start="tokyo-night" client:visible /></div>
+</section>

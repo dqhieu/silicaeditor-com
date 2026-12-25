@@ -1,0 +1,96 @@
+---
+// Cards for the kinds of files the app opens besides code, as items of a list.
+import { art, crop } from '../../lib/shots'
+import { Icon } from './icons'
+
+type Card = 'html' | 'csv' | 'pdf' | 'video'
+type Props = { cards?: Card[]; class?: string }
+const { cards = ['html', 'csv', 'pdf', 'video'], class: className } = Astro.props
+
+const night = await art('night')
+const html = await crop('html')
+const csv = await crop('csv')
+const card = [
+  'relative isolate flex h-[400px] w-[300px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[28px] p-5 md:w-[320px] lg:w-auto',
+  className,
+]
+const picture = 'absolute top-5 left-5 max-w-none rounded-2xl shadow-[0_16px_36px_-14px_rgb(11_27_47/0.3)]'
+const kind = 'font-mono text-[13px] text-slate'
+const title = 'mt-1.5 text-lg leading-snug font-medium tracking-[-0.02em]'
+---
+
+{
+  cards.includes('html') && (
+    <li class:list={[...card, 'bg-[linear-gradient(180deg,#d6e6f6,#e9e6f7)]']}>
+      <img
+        class:list={[picture, 'w-[calc(100%-40px)]']}
+        src={html.src}
+        srcset={html.srcSet}
+        sizes="300px"
+        width={html.width}
+        height={html.height}
+        alt="A web page about tides, rendered in Silica"
+        loading="lazy"
+      />
+      <p class={kind}>.html</p>
+      <h3 class={title}>Pages render like a browser, unsaved edits included</h3>
+    </li>
+  )
+}
+{
+  cards.includes('csv') && (
+    <li class:list={[...card, 'bg-mist']}>
+      <img
+        class:list={[picture, 'w-[430px]']}
+        src={csv.src}
+        srcset={csv.srcSet}
+        sizes="430px"
+        width={csv.width}
+        height={csv.height}
+        alt="A CSV file of tide stations, shown as a table in Silica"
+        loading="lazy"
+      />
+      <p class={kind}>.csv .tsv</p>
+      <h3 class={title}>Data reads as a table, not a run of commas</h3>
+    </li>
+  )
+}
+{
+  cards.includes('pdf') && (
+    <li class:list={[...card, 'bg-mist']}>
+      <div class="absolute top-7 left-1/2 h-[190px] w-[140px] -translate-x-1/2" aria-hidden="true">
+        <div class="absolute inset-0 -rotate-6 rounded-lg bg-white shadow-md"></div>
+        <div class="absolute inset-0 flex flex-col gap-2 rounded-lg bg-white p-4 shadow-[0_16px_36px_-14px_rgb(11_27_47/0.35)]">
+          <span class="h-1.5 w-2/3 rounded-full bg-ink"></span>
+          <span class="mt-1 h-1 rounded-full bg-line"></span>
+          <span class="h-1 rounded-full bg-line"></span>
+          <span class="h-1 w-3/4 rounded-full bg-line"></span>
+          <span class="mt-1 h-12 rounded-md bg-[linear-gradient(135deg,#d6e6f6,#e4dcf4)]"></span>
+          <span class="mt-1 h-1 rounded-full bg-line"></span>
+          <span class="h-1 w-5/6 rounded-full bg-line"></span>
+        </div>
+        <span class="absolute -right-5 bottom-5 inline-flex items-center gap-1.5 rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white shadow-lg">
+          <Icon name="lock" size={13} />Password
+        </span>
+      </div>
+      <p class={kind}>.pdf</p>
+      <h3 class={title}>Specs and papers beside your code, locked ones too</h3>
+    </li>
+  )
+}
+{
+  cards.includes('video') && (
+    <li class:list={[...card, 'text-white']}>
+      <img src={night.src} srcset={night.srcSet} sizes="800px" alt="" loading="lazy" class="absolute inset-0 -z-10 size-full object-cover object-[78%_100%]" />
+      <div class="absolute inset-x-5 top-5 h-[218px] rounded-2xl border border-white/25" aria-hidden="true">
+        <div class="absolute inset-x-3 bottom-3 flex h-8 items-center gap-2.5 rounded-lg bg-black/40 px-3 backdrop-blur-sm">
+          <svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor"><path d="M0 0l9 5-9 5z"></path></svg>
+          <span class="h-0.5 flex-1 rounded-full bg-[linear-gradient(90deg,#fff_42%,rgb(255_255_255/0.35)_42%)]"></span>
+          <span class="font-mono text-[11px]">0:18</span>
+        </div>
+      </div>
+      <p class="font-mono text-[13px] text-white/75">.mp4 .mov .gif .webp</p>
+      <h3 class={title}>Video and animations play, and each tab keeps its place</h3>
+    </li>
+  )
+}

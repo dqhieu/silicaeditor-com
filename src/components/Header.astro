@@ -1,0 +1,17 @@
+---
+import { site } from '../content/site'
+import Logo from './Logo.astro'
+import { LinkButton } from './ui/LinkButton'
+import { SiteNav, type NavId } from './ui/SiteNav'
+
+type Props = { active: NavId }
+const { active } = Astro.props
+---
+
+<header class="relative z-10 grid grid-cols-[1fr_auto] items-center px-4 pt-4 md:grid-cols-[1fr_auto_1fr] md:px-7 md:pt-6">
+  <a href="/" class="justify-self-start rounded-lg" aria-label="Silica, home"><Logo /></a>
+  <div class="hidden md:block"><SiteNav active={active} client:load /></div>
+  <div class="justify-self-end">
+    <LinkButton href={site.download} look="white" size="md" icon="download" client:load>Get Silica</LinkButton>
+  </div>
+</header>

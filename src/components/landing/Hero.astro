@@ -1,0 +1,62 @@
+---
+import { releases } from '../../content/changelog'
+import { site } from '../../content/site'
+import { stars } from '../../lib/stars'
+import { art } from '../../lib/shots'
+import Header from '../Header.astro'
+import Screenshot from '../Screenshot.astro'
+import { LinkButton } from '../ui/LinkButton'
+
+const sky = await art('sky')
+const count = await stars()
+// The newest release with a title: patch releases have none.
+const news = releases.find((release) => release.title)!
+---
+
+<section class="@container">
+  <div class="panel flex flex-col bg-[linear-gradient(180deg,#bcd7e6_0%,#d5e6ee_45%,#fff_85%)] xl:h-[84.4cqw]">
+    <Header active="overview" />
+
+    <div class="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pt-14 text-center shrink-0 md:pt-16 xl:h-[calc(43cqw-64px)] xl:pt-[3.8cqw]">
+      <a
+        href="/changelog/"
+        class="inline-flex items-center gap-2.5 rounded-full border border-white/70 bg-white/40 p-1 pr-3.5 text-[13px] backdrop-blur-sm transition-colors hover:bg-white/60"
+      >
+        <span class="rounded-full bg-white px-3 py-1 font-medium whitespace-nowrap">New in {news.version.replace(/\.0$/, '')}</span>
+        {news.title}
+      </a>
+      <h1 class="h-hero mt-7 text-balance">Your code, <br />seen through glass.</h1>
+      <p class="lead mt-6 max-w-[510px] text-balance text-ink/75">
+        A lightweight, native code editor for Mac. Built in SwiftUI and AppKit, wrapped in Liquid Glass.
+      </p>
+      <div class="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <LinkButton href={site.download} look="ink" icon="apple" iconPosition="start" client:load>Download for Mac</LinkButton>
+        <LinkButton href={site.repo} look="glass" count={count} client:load>Star on GitHub</LinkButton>
+      </div>
+    </div>
+
+    {/* The sky hangs from the window: its horizon and the glass drop keep their place behind it. */}
+    <div class="relative mt-14 h-[430px] md:h-[440px] lg:h-[480px] xl:mt-0 xl:h-auto xl:min-h-0 xl:flex-1">
+      <img
+        src={sky.src}
+        srcset={sky.srcSet}
+        sizes="(min-width: 1280px) 100vw, 1375px"
+        width={sky.width}
+        height={sky.height}
+        alt=""
+        fetchpriority="high"
+        class="absolute top-0 -right-[230px] -z-10 w-[1375px] max-w-none max-xl:[mask-image:linear-gradient(180deg,transparent,#000_25%)] -translate-y-[49%] md:-right-[200px] lg:-right-[120px] xl:right-0 xl:w-full xl:-translate-y-[51.6%]"
+      />
+      <div class="ml-5 w-[780px] rounded-[18px] border border-white/60 bg-white/35 p-1.5 shadow-[0_30px_80px_-10px_rgb(11_27_47/0.35)] md:ml-12 md:w-[920px] md:rounded-[24px] md:p-2 lg:mx-auto lg:w-[86%] xl:w-[74cqw]">
+        <Screenshot
+          name="hero"
+          alt="A Swift project open in Silica: the file tree on the left, tabs across the top and highlighted code"
+          sizes="(min-width: 1280px) 74vw, (min-width: 768px) 920px, 780px"
+          class="w-full shadow-none!"
+          eager
+        />
+      </div>
+      <div class="absolute inset-x-0 bottom-0 h-52 bg-linear-to-b from-white/0 to-white to-90%"></div>
+    </div>
+  </div>
+</section>

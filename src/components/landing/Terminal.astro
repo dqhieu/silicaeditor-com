@@ -1,0 +1,50 @@
+---
+import { art } from '../../lib/shots'
+import Screenshot from '../Screenshot.astro'
+import Pill from '../ui/Pill.astro'
+
+const night = await art('night')
+const rows = [
+  ['⌃⇧`', 'As many terminals as you need, each in a tab you can drag'],
+  ['⌘ click', 'Open a link, or jump to the exact line a compiler printed'],
+  ['Aa', 'Follows your editor font and light or dark mode'],
+]
+---
+
+<section id="terminal" class="panel panel-night lg:min-h-[760px]">
+  <img
+    src={night.src}
+    srcset={night.srcSet}
+    sizes="1400px"
+    alt=""
+    loading="lazy"
+    class="absolute inset-0 -z-10 size-full object-cover object-[0%_100%]"
+  />
+  <div class="px-6 pt-10 md:px-12 md:pt-14 lg:w-[480px] lg:pt-20 lg:pr-0 lg:pl-20">
+    <Pill badge="⌃`" tone="night">Built-in terminal</Pill>
+    <h2 class="h-section mt-5">A real terminal, <span class="text-[#a9b7dc]">tucked under your code.</span></h2>
+    <p class="mt-5 text-base leading-relaxed text-white/75">
+      Your shell, opened in the project's folder. It runs on libghostty, the engine inside Ghostty, so full-screen apps, true
+      color and the mouse just work.
+    </p>
+    <dl class="mt-8">
+      {
+        rows.map(([key, text]) => (
+          <div class="grid grid-cols-[72px_1fr] gap-2 border-t border-white/15 py-3.5 text-sm leading-snug">
+            <dt class="text-[13px]">{key}</dt>
+            <dd class="text-white/85">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <div class="mt-8 overflow-hidden pb-10 pl-6 md:pb-14 md:pl-12 lg:absolute lg:top-[88px] lg:left-[552px] lg:mt-0 lg:h-auto lg:overflow-visible lg:p-0">
+    <Screenshot
+      name="terminal"
+      mode="dark"
+      alt="Silica in dark mode with a terminal under the editor, printing the output of a Python script"
+      sizes="(min-width: 1024px) 1040px, (min-width: 768px) 900px, 760px"
+      class="w-[760px] md:w-[900px] lg:w-[1040px]"
+    />
+  </div>
+</section>

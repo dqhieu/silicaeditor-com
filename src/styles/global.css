@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* The site is light only. The glass kit's dark styles apply inside `.dark` and nowhere else. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-ink: #0b1b2f;
+  --color-slate: #526175;
+  --color-faint: #a3adbb;
+  --color-mist: #f3f5f9;
+  --color-line: #e6eaf0;
+}
+
+@layer base {
+  /* The glass draws a little past its buttons: never let that widen the page. */
+  html {
+    overflow-x: clip;
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #cfe0fb;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility h-hero {
+  font-size: clamp(3rem, 1.2rem + 7.2vw, 5.25rem);
+  font-weight: 500;
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+}
+
+@utility h-section {
+  font-size: clamp(2.125rem, 1.3rem + 2.9vw, 3.375rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+@utility lead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-slate);
+}
+
+/* A rounded band across the page. */
+@utility panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  @variant md {
+    border-radius: 32px;
+  }
+}
+
+@utility panel-aurora {
+  background:
+    radial-gradient(60% 70% at 82% 8%, #d9cdef 0%, transparent 70%),
+    radial-gradient(70% 80% at 10% 0%, #d6e6f6 0%, transparent 75%),
+    radial-gradient(60% 60% at 0% 100%, #e6e0f3 0%, transparent 70%), #e3e9f7;
+}
+
+@utility panel-details {
+  background:
+    radial-gradient(55% 32% at 86% 8%, #dccdee 0%, transparent 75%),
+    radial-gradient(50% 30% at 0% 100%, #f6e9e2 0%, transparent 75%),
+    radial-gradient(80% 45% at 10% 0%, #d6e6f6 0%, transparent 80%),
+    radial-gradient(70% 45% at 100% 100%, #f4f8fd 0%, transparent 80%), #e2eaf7;
+}
+
+@utility panel-keys {
+  background:
+    radial-gradient(45% 55% at 100% 105%, #d3bfe0 0%, transparent 80%),
+    radial-gradient(35% 55% at 4% 0%, #fbfcfe 0%, transparent 80%),
+    linear-gradient(180deg, #dfe9f6 0%, #e7ebf8 100%);
+}
+
+@utility panel-night {
+  background: #0b1530;
+  color: #fff;
+}
+
+@utility glass-card-soft {
+  border: 1px solid rgb(255 255 255 / 0.75);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.52));
+  border-radius: 24px;
+}
+
+/* An app window in a screenshot: its corners are 32 px of the 2560 × 1600 file. */
+@utility app-window {
+  display: block;
+  height: auto;
+  max-width: none;
+  border-radius: 1.25% / 2%;
+  box-shadow:
+    0 0 0 1px rgb(11 27 47 / 0.08),
+    0 30px 70px -12px rgb(11 27 47 / 0.34),
+    0 12px 28px -8px rgb(11 27 47 / 0.18);
+}
+
+@utility scroll-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@utility appear {
+  animation: appear 0.35s ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility drift {
+  animation: drift 70s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

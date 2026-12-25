@@ -1,0 +1,47 @@
+---
+import { shortcuts } from '../../content/shortcuts'
+import { shot } from '../../lib/shots'
+import Pill from '../ui/Pill.astro'
+import { EditingDemo, type EditingView } from './EditingDemo'
+import Heading from './Heading.astro'
+
+const keys = (id: string) => shortcuts.find((s) => s.id === id)!.keys.silica
+
+const views: EditingView[] = [
+  {
+    id: 'split',
+    name: 'Split panes',
+    text: 'Split right or down as often as you like. Each pane has its own tabs, and tabs drag between them.',
+    keys: keys('split_right'),
+    alt: 'Three panes in one Silica window, with Swift, TypeScript and CSS files',
+    shot: await shot('split', 'light'),
+  },
+  {
+    id: 'folding',
+    name: 'Code folding',
+    text: 'A ribbon beside the line numbers shows how blocks nest. Click it to fold one.',
+    alt: 'A Swift file in Silica with two blocks folded to a single line each',
+    shot: await shot('folding', 'light'),
+  },
+  {
+    id: 'carets',
+    name: 'Multiple carets',
+    text: 'Add carets above or below and type at all of them, in one undo step.',
+    keys: keys('add_caret_below'),
+    alt: 'Four carets on four lines in Silica, one under the other',
+    shot: await shot('carets', 'light'),
+  },
+  {
+    id: 'replace',
+    name: 'Replace in project',
+    text: 'Search the text of every file, then replace one match, one file’s, or all of them.',
+    alt: 'Find in Project in the sidebar of Silica, with a Replace field and matches in seven files',
+    shot: await shot('replace', 'light'),
+  },
+]
+---
+
+<section id="editing">
+  <Heading title="Split it, fold it, change it everywhere"><Pill>Editing · new since 0.9</Pill></Heading>
+  <div class="mt-10"><EditingDemo views={views} client:visible /></div>
+</section>

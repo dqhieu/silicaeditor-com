@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "silicaeditor-com",
+  "compatibility_date": "2026-12-23",
+  // Workers Builds runs only the deploy command, so the build is part of it.
+  "build": { "command": "npm run build" },
+  // Static files only: Cloudflare serves dist/ without running any Worker code.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Pull request builds run wrangler preview, which needs this block even when it is empty.
+  "previews": {},
+  // A deploy creates the DNS records and certificates of these domains.
+  "routes": [
+    { "pattern": "silicaeditor.com", "custom_domain": true },
+    { "pattern": "www.silicaeditor.com", "custom_domain": true }
+  ]
+}

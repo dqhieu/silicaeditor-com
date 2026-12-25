@@ -1,0 +1,22 @@
+// Languages with a logo in src/assets/languages, out of the 27 the app highlights.
+export const languages = [
+  ['typescript', 'TypeScript'],
+  ['python', 'Python'],
+  ['go', 'Go'],
+  ['rust', 'Rust'],
+  ['javascript', 'JavaScript'],
+  ['swift', 'Swift'],
+  ['kotlin', 'Kotlin'],
+  ['cplusplus', 'C++'],
+  ['html5', 'HTML'],
+  ['css3', 'CSS'],
+  ['markdown', 'Markdown'],
+  ['json', 'JSON'],
+  ['java', 'Java'],
+  ['ruby', 'Ruby'],
+  ['php', 'PHP'],
+  ['csharp', 'C#'],
+  ['dart', 'Dart'],
+  ['yaml', 'YAML'],
+  ['bash', 'Shell'],
+] as const

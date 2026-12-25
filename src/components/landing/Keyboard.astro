@@ -1,0 +1,50 @@
+---
+import { shot } from '../../lib/shots'
+import Pill from '../ui/Pill.astro'
+import { KeyboardDemo, type KeyboardView } from './KeyboardDemo'
+
+// The ids are those of src/content/shortcuts.ts, where the keys come from.
+const views: KeyboardView[] = [
+  {
+    id: 'quick_open',
+    name: 'Quick Open',
+    alt: 'Quick Open in Silica, listing the files that match “tide”',
+    shot: await shot('quickopen', 'light'),
+  },
+  {
+    id: 'find_in_project',
+    name: 'Find in Project',
+    alt: 'Find in Project in the sidebar of Silica, with matches from seven files',
+    shot: await shot('replace', 'light'),
+  },
+  {
+    id: 'filter_tree_files',
+    name: 'Filter the tree',
+    alt: 'The file tree of Silica narrowed to the files that match “tide”',
+    shot: await shot('filter', 'light'),
+  },
+  {
+    id: 'go_to_line',
+    name: 'Go to Line',
+    alt: 'Silica about to go to line 33 of the open file',
+    shot: await shot('gotoline', 'light'),
+  },
+  {
+    id: 'toggle_comment',
+    name: 'Toggle comment',
+    alt: 'Three selected lines of Swift commented out in Silica',
+    shot: await shot('comment', 'light'),
+  },
+]
+const settings = await shot('settings-keybinds-silica', 'light')
+---
+
+<section id="shortcuts">
+  <KeyboardDemo views={views} settings={settings} client:visible>
+    <Pill badge="⌘">Keyboard first</Pill>
+    <h2 class="h-section mt-5 lg:text-[48px]!">Everything is one shortcut away</h2>
+    <p class="mt-5 max-w-[560px] text-base leading-relaxed text-slate">
+      Jump to any file, search the whole project, filter the tree. And if your fingers learned somewhere else, rebind any of it.
+    </p>
+  </KeyboardDemo>
+</section>

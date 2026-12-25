@@ -33,6 +33,7 @@ hydrated as React islands.
 1. Add it to the top of `src/content/changelog.ts`, and set `unreleased` to what is left on main.
    The pill at the top of the landing page follows it.
 2. Replace the screenshots of anything that looks different.
+3. Set `size` in `src/content/site.ts` to the size of the new DMG.
 
 The download buttons always lead to the newest release, and the number of stars is asked from
 GitHub on each build.

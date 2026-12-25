@@ -5,8 +5,8 @@ import { Icon } from '../ui/icons'
 
 const night = await art('night')
 const facts = [
+  { value: site.size, label: 'to download', note: 'terminal included', href: site.download, go: 'Download Silica' },
   { value: '27', label: 'languages highlighted', note: 'Swift to YAML', href: '#languages', go: 'See the languages' },
-  { value: '9', label: 'color themes', note: 'each light & dark', href: '#themes', go: 'See the themes' },
   { value: '$0', label: 'forever', note: 'MIT licensed', href: `${site.repo}/blob/main/LICENSE`, go: 'Read the license' },
 ]
 ---
@@ -20,9 +20,15 @@ const facts = [
     loading="lazy"
     class="absolute inset-0 -z-10 size-full object-cover object-[86%_100%] lg:object-right"
   />
-  <h2 class="h-section max-w-[680px] bg-linear-to-r from-white/60 to-white bg-clip-text pb-2 text-transparent lg:text-[56px]!">
-    Native to the core. Fluent in everything you write.
-  </h2>
+  <div>
+    <h2 class="h-section max-w-[680px] bg-linear-to-r from-white/60 to-white bg-clip-text pb-2 text-transparent lg:text-[56px]!">
+      Native to the core. <br />Fast because of it.
+    </h2>
+    <p class="mt-4 max-w-[500px] text-base leading-relaxed text-white/75">
+      The editor runs on the Mac's own text engine, which lays out only the part of a file you're looking at. Highlighting,
+      search and Git work in the background, out of the way of your typing.
+    </p>
+  </div>
   <div class="flex flex-wrap items-end justify-between gap-8">
     <ul class="grid w-full max-w-[600px] grid-cols-3">
       {

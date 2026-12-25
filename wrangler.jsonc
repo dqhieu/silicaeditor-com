@@ -11,6 +11,10 @@
   },
   // Pull request builds run wrangler preview, which needs this block even when it is empty.
   "previews": {},
+  // Each pull request gets a public link on workers.dev. The live site itself has no copy there.
+  // Cloudflare reads these two on a deploy, not on a preview.
+  "preview_urls": true,
+  "workers_dev": false,
   // A deploy creates the DNS records and certificates of these domains.
   "routes": [
     { "pattern": "silicaeditor.com", "custom_domain": true },

@@ -4,3 +4,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Previews stay out of search engines.
+https://:preview.:account.workers.dev/*
+  X-Robots-Tag: noindex

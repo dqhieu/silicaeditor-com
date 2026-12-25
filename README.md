@@ -25,7 +25,8 @@ hydrated as React islands.
   no shadow. `crops/` holds parts of them, and `art/` the sky, the night and the flower.
 - `src/components/liquid-glass/`: the glass library, copied verbatim. Don't edit it;
   update it with `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json`.
-- `wrangler.jsonc`: the Worker's name and the domains it serves.
+- `wrangler.jsonc`: the Worker's name, the domains it serves, and the preview links of pull
+  requests. `public/_headers` keeps those previews out of search engines.
 
 ## When a version of Silica ships
 

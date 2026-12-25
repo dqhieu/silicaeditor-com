@@ -9,17 +9,35 @@ export type Release = {
   date: string
   title?: string
   summary?: string
-  visual?: 'folding' | 'carets' | 'split' | 'git' | 'brew' | 'borders' | 'terminal' | 'files' | 'first'
+  visual?: 'markdown' | 'folding' | 'carets' | 'split' | 'git' | 'brew' | 'borders' | 'terminal' | 'files' | 'first'
   changes: Partial<Record<Kind, string[]>>
 }
 
 // What is merged but not out yet. Set it to null when it ships.
-export const unreleased: { text: string; commit: string } | null = {
-  text: 'Write Markdown beside its preview, with an outline, wikilinks and callouts.',
-  commit: 'b993898',
-}
+export const unreleased: { text: string; commit: string } | null = null
 
 export const releases: Release[] = [
+  {
+    version: '0.12.0',
+    date: '2026-12-25',
+    title: 'Markdown, side by side',
+    summary: 'Write on one side and read on the other, scrolling together. A new sidebar on the right holds the outline and file info.',
+    visual: 'markdown',
+    changes: {
+      new: [
+        'Markdown and its preview in one pane with ⌥⇧⌘V. Scrolling one scrolls the other.',
+        'A right sidebar with ⌥⌘B. Outline lists a file’s headings, or its types and functions, and goes to one with a click.',
+        'File Info: size, dates, tags, permissions, encoding and word count, or the dimensions, pages or duration of media.',
+        'Wikilinks such as `[[note]]` and `[[note#Heading]]` open other files in the project from the preview.',
+        'GitHub alerts and Obsidian callouts show in color in the preview, with titles of their own, and can fold.',
+      ],
+      improved: [
+        'Tasks inside a quote have checkboxes in the Markdown preview.',
+        'The buttons for source, preview and changes light up under the pointer.',
+      ],
+      fixed: ['Hints show up when you point at a button, where many often never did.'],
+    },
+  },
   {
     version: '0.11.0',
     date: '2026-12-23',

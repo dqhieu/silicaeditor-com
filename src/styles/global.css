@@ -1,12 +1,12 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
+@import '@fontsource-variable/onest';
 @import '@fontsource-variable/geist-mono';
 
 /* The site is light only. The glass kit's dark styles apply inside `.dark` and nowhere else. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
   --color-ink: #0b1b2f;
   --color-slate: #526175;

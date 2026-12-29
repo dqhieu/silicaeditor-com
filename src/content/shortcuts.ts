@@ -1,4 +1,4 @@
-// Keybinds of the app's three presets in 0.12.0, copied from Silica/Keybinds/Presets in dqhieu/Silica.
+// Keybinds of the app's three presets in 0.13.0, copied from Silica/Keybinds/Presets in dqhieu/Silica.
 // An empty list means the preset leaves that command without a keybind.
 
 export const presets = [

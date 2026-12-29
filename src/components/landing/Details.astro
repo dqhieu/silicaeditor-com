@@ -13,10 +13,10 @@ const cell = 'cell flex flex-col overflow-hidden px-4 pt-5 sm:px-6'
 const title = 'mt-3 text-base font-medium tracking-tight'
 const text = 'mt-1 max-w-[400px] text-[13px] leading-relaxed text-slate'
 const raised = 'shadow-[0_0_0_1px_var(--color-line),0_14px_30px_-14px_rgb(0_0_0/0.35)]'
-const projects = [
+const recents = [
   ['Silica', '~/Developer/Silica'],
   ['portfolio-site', '~/Sites/portfolio-site'],
-  ['dotfiles', '~/dotfiles'],
+  ['notes.md', '~/Documents/notes.md'],
 ]
 ---
 
@@ -76,13 +76,14 @@ const projects = [
     <article class:list={[cell, 'pb-6']}>
       <p><span class="paper-label">Session restore</span></p>
       <h3 class={title}>Right where you left it</h3>
-      <p class={text}>Projects reopen with their tabs. Recent projects wait on the welcome window.</p>
+      <p class={text}>Projects reopen with their tabs. Recent projects and files wait on the welcome window.</p>
       <ul class:list={['mt-6 rounded-lg bg-paper p-1.5', raised]}>
         {
-          projects.map(([name, path], index) => (
+          recents.map(([name, path], index) => (
             <li class:list={['flex items-center gap-3 rounded-md px-3 py-2', index === 0 && 'bg-mist']}>
-              <svg width="20" height="16" viewBox="0 0 20 16" fill="#5aa2f2" aria-hidden="true">
-                <path d="M2 0h5l2 2h9a2 2 0 012 2v10a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2z" />
+              {/* A folder, or the lines the app shows for a Markdown file. */}
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="#5aa2f2" class="shrink-0" aria-hidden="true">
+                <path d={name.endsWith('.md') ? 'M3 1h14v2H3zM3 5h9v2H3zM3 9h14v2H3zM3 13h9v2H3z' : 'M2 0h5l2 2h9a2 2 0 012 2v10a2 2 0 01-2 2H2a2 2 0 01-2-2V2a2 2 0 012-2z'} />
               </svg>
               <span class="text-[13px] font-medium">{name}</span>
               <span class="ml-auto truncate font-mono text-[11px] text-slate">{path}</span>
@@ -94,7 +95,7 @@ const projects = [
     <article class:list={[cell, 'pb-6']}>
       <p><span class="paper-label">Finder integration</span></p>
       <h3 class={title}>Open files your way</h3>
-      <p class={text}>Use Open With in Finder, drop files on the Dock icon, or launch from the terminal.</p>
+      <p class={text}>Use Open With in Finder, drop files on the Dock icon, or launch from the terminal. A file on its own gets a small window, no project needed.</p>
       <div class="mt-6 flex flex-1 flex-wrap items-start gap-3" aria-hidden="true">
         <div class:list={['w-[170px] rounded-lg bg-paper p-1.5 text-xs', raised]}>
           <p class="px-2.5 py-1.5">Open</p>

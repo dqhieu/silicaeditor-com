@@ -9,7 +9,7 @@ export type Release = {
   date: string
   title?: string
   summary?: string
-  visual?: 'markdown' | 'folding' | 'carets' | 'split' | 'git' | 'brew' | 'borders' | 'terminal' | 'files' | 'first'
+  visual?: 'single' | 'markdown' | 'folding' | 'carets' | 'split' | 'git' | 'brew' | 'borders' | 'terminal' | 'files' | 'first'
   changes: Partial<Record<Kind, string[]>>
 }
 
@@ -17,6 +17,26 @@ export type Release = {
 export const unreleased: { text: string; commit: string } | null = null
 
 export const releases: Release[] = [
+  {
+    version: '0.13.0',
+    date: '2026-12-29',
+    title: 'No project needed',
+    summary: 'Open a single file or jot down a quick note in a small window of its own. The file tree stays out of the way.',
+    visual: 'single',
+    changes: {
+      new: [
+        'A file outside your open projects and Git repositories opens in a small window of its own. Files opened together share one.',
+        'Quick notes: New File works with no project open, and asks where to keep the note when you save it.',
+        'Files you opened on their own are in the recents, beside your projects.',
+        'Double-click the title bar to zoom or minimize the window, as set in System Settings.',
+      ],
+      improved: [
+        'The right sidebar opens on File Info, until you pick Outline in a project.',
+        'The cursor stays where it was after Save As.',
+      ],
+      fixed: ['The first rule of a `.gitignore` saved with a byte order mark is no longer skipped.'],
+    },
+  },
   {
     version: '0.12.0',
     date: '2026-12-25',

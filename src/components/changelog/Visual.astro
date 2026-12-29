@@ -43,6 +43,19 @@ const stage = 'mt-6 border border-line pt-6 pl-4 sm:pl-6'
   )
 }
 {
+  name === 'single' && (
+    <Stage class={`${stage} h-[300px] sm:h-[400px]`}>
+      <Screenshot name="welcome" alt="The welcome window of Silica, with files and projects in its recents" sizes="560px" class="w-[560px] rounded-[2.05%/3.13%]!" />
+      <Screenshot
+        name="single-file"
+        alt="A packing list open in a small Silica window of its own, without a file tree"
+        sizes="440px"
+        class="absolute top-[150px] left-[72px] w-[440px] rounded-[2.1%/2.86%]! sm:top-[172px] sm:right-6 sm:left-auto"
+      />
+    </Stage>
+  )
+}
+{
   name === 'terminal' && (
     <Stage tone="night" class={`${stage} pb-6`}>
       <Screenshot name="terminal" mode="dark" alt="A terminal under the editor in Silica" sizes={sizes} class="w-[640px]" />

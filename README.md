@@ -29,8 +29,8 @@ hydrated as React islands.
   (`src/lib/dither.ts`). `Scene` is the top of a page, `SandGlass` its end, on the same beach
   (`src/lib/beach.ts`), and `Stage` what the app's windows stand on. A React island has a stage with `<canvas data-stage>`, which the script
   of `Stage.astro` draws, so that component has to be on the page too.
-- `src/assets/screenshots/`: windows of the app at 2560 × 1600, with transparent corners and
-  no shadow. Each is there twice, as `-light` and `-dark`. `crops/` holds parts of them.
+- `src/assets/screenshots/`: windows of the app at 2560 × 1600, or at twice their size if they are
+  smaller, with transparent corners and no shadow. Each is there twice, as `-light` and `-dark`. `crops/` holds parts of them.
 - `src/assets/art/`: the crystal flower, whose petals are see-through, and the same flower as
   pixels. `flower-bend.webp` says how its petals bend what is behind them, so it goes with this
   flower only. `src/lib/petals.ts` draws the bent words, and `Flower.astro` lets visitors move
